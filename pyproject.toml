@@ -1,0 +1,23 @@
+[project]
+name = "u17-world-cup-2026-analysis-pipeline"
+version = "0.1.0"
+description = "ETL for FIFA U-17 World Cup Qatar 2026: ESPN + Wikipedia squads to DuckDB, Parquet and BigQuery"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=2.0.1",
+    "google-cloud-bigquery>=3.47.0",
+    "lxml>=5.0.0",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+    "streamlit>=1.68.0",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "statsbombpy>=1.22.0",
+    "pytest>=8.0.0",
+]

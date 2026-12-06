@@ -1,0 +1,4825 @@
+{
+  "boxscore": {
+    "teams": [
+      {
+        "team": {
+          "id": "8420",
+          "uid": "s:600~t:8420",
+          "slug": "jpn.u17",
+          "location": "Japan U17",
+          "name": "Japan U17",
+          "abbreviation": "JPN",
+          "displayName": "Japan U17",
+          "shortDisplayName": "Japan",
+          "color": "ed1c24",
+          "alternateColor": "ffffff",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/jpn.png"
+        },
+        "statistics": [
+          {
+            "name": "goalDifference",
+            "displayValue": "9",
+            "label": "Goal Difference"
+          },
+          {
+            "name": "totalGoals",
+            "displayValue": "13",
+            "label": "Total Goals"
+          },
+          {
+            "name": "goalAssists",
+            "displayValue": "11",
+            "label": "Assists"
+          },
+          {
+            "name": "goalsConceded",
+            "displayValue": "4",
+            "label": "Goals Against"
+          }
+        ],
+        "displayOrder": 1,
+        "homeAway": "home"
+      },
+      {
+        "team": {
+          "id": "8415",
+          "uid": "s:600~t:8415",
+          "slug": "fra.u17",
+          "location": "France U17",
+          "name": "France U17",
+          "abbreviation": "FRA",
+          "displayName": "France U17",
+          "shortDisplayName": "France ",
+          "color": "002f79",
+          "alternateColor": "ffffff",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png"
+        },
+        "statistics": [
+          {
+            "name": "goalDifference",
+            "displayValue": "6",
+            "label": "Goal Difference"
+          },
+          {
+            "name": "totalGoals",
+            "displayValue": "8",
+            "label": "Total Goals"
+          },
+          {
+            "name": "goalAssists",
+            "displayValue": "7",
+            "label": "Assists"
+          },
+          {
+            "name": "goalsConceded",
+            "displayValue": "2",
+            "label": "Goals Against"
+          }
+        ],
+        "displayOrder": 2,
+        "homeAway": "away"
+      }
+    ]
+  },
+  "format": {
+    "regulation": {
+      "periods": 2,
+      "displayName": "Half",
+      "slug": "half",
+      "clock": 2700.0
+    }
+  },
+  "gameInfo": {
+    "venue": {
+      "id": "10542",
+      "fullName": "Aspire Zone Pitch 5",
+      "shortName": "Aspire Zone Pitch 5",
+      "address": {
+        "city": "Ar-Rayyan",
+        "country": "Qatar"
+      },
+      "images": []
+    }
+  },
+  "lastFiveGames": [
+    {
+      "displayOrder": 1,
+      "team": {
+        "id": "8420",
+        "uid": "s:600~t:8420",
+        "displayName": "Japan U17",
+        "abbreviation": "JPN",
+        "links": [
+          {
+            "href": "https://www.espn.com/soccer/team/_/id/8420/japan-u17",
+            "text": "Clubhouse"
+          },
+          {
+            "href": "https://www.espn.com/soccer/team/fixtures/_/id/8420/japan-u17",
+            "text": "Fixtures"
+          }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/countries/500/jpn.png",
+        "logos": [
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/countries/500/jpn.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "default"
+            ],
+            "lastUpdated": "2023-10-25T16:21Z"
+          },
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/jpn.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "dark"
+            ],
+            "lastUpdated": "2023-10-25T16:22Z"
+          }
+        ]
+      },
+      "events": [
+        {
+          "id": "401873531",
+          "links": [
+            {
+              "href": "https://www.espn.com/soccer/match/_/gameId/401873531/colombia-u17-japan-u17",
+              "text": "Summary"
+            }
+          ],
+          "atVs": "vs",
+          "gameDate": "2026-11-21T12:30Z",
+          "score": "2-1",
+          "homeTeamId": "8420",
+          "awayTeamId": "18768",
+          "homeTeamScore": "1",
+          "awayTeamScore": "2",
+          "homeAggregateScore": "0",
+          "awayAggregateScore": "0",
+          "homeShootoutScore": "0",
+          "awayShootoutScore": "0",
+          "homeTeamAdvance": "false",
+          "awayTeamAdvance": "true",
+          "gameResult": "L",
+          "matchNote": "Colombia U17 advances.",
+          "competitionName": "2026 FIFA U17 World Cup",
+          "roundName": "Group Stage",
+          "opponent": {
+            "id": "18768",
+            "uid": "s:600~t:18768",
+            "displayName": "Colombia U17",
+            "abbreviation": "COL",
+            "links": [
+              {
+                "href": "https://www.espn.com/soccer/team/_/id/18768/colombia-u17",
+                "text": "Clubhouse"
+              },
+              {
+                "href": "https://www.espn.com/soccer/team/fixtures/_/id/18768/colombia-u17",
+                "text": "Fixtures"
+              }
+            ],
+            "logo": "https://a.espncdn.com/i/teamlogos/countries/500/col.png",
+            "logos": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/countries/500/col.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2023-10-25T16:20Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/col.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "dark"
+                ],
+                "lastUpdated": "2023-10-25T16:21Z"
+              }
+            ]
+          },
+          "opponentLogo": "https://a.espncdn.com/i/teamlogos/countries/500/col.png",
+          "leagueName": "FIFA Under-17 World Cup",
+          "leagueAbbreviation": "FIFA U-17 World Cup"
+        },
+        {
+          "id": "401873550",
+          "links": [
+            {
+              "href": "https://www.espn.com/soccer/match/_/gameId/401873550/serbia-u17-japan-u17",
+              "text": "Summary"
+            }
+          ],
+          "atVs": "vs",
+          "gameDate": "2026-11-24T13:00Z",
+          "score": "1-0",
+          "homeTeamId": "8420",
+          "awayTeamId": "131741",
+          "homeTeamScore": "0",
+          "awayTeamScore": "1",
+          "homeAggregateScore": "0",
+          "awayAggregateScore": "0",
+          "homeShootoutScore": "0",
+          "awayShootoutScore": "0",
+          "homeTeamAdvance": "false",
+          "awayTeamAdvance": "true",
+          "gameResult": "L",
+          "matchNote": "Serbia U17 advances.",
+          "competitionName": "2026 FIFA U17 World Cup",
+          "roundName": "Group Stage",
+          "leagueName": "FIFA Under-17 World Cup",
+          "leagueAbbreviation": "FIFA U-17 World Cup",
+          "opponent": {
+            "id": "131741",
+            "uid": "s:600~t:131741",
+            "displayName": "Serbia U17",
+            "abbreviation": "SRB",
+            "links": [
+              {
+                "href": "https://www.espn.com/soccer/team/_/id/131741/serbia-u17",
+                "text": "Clubhouse"
+              },
+              {
+                "href": "https://www.espn.com/soccer/team/fixtures/_/id/131741/serbia-u17",
+                "text": "Fixtures"
+              }
+            ],
+            "logo": "https://a.espncdn.com/i/teamlogos/countries/500/srb.png",
+            "logos": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/countries/500/srb.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2023-12-07T23:28Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/srb.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "dark"
+                ],
+                "lastUpdated": "2023-12-07T23:28Z"
+              }
+            ]
+          },
+          "opponentLogo": "https://a.espncdn.com/i/teamlogos/countries/500/srb.png"
+        },
+        {
+          "id": "401873581",
+          "links": [
+            {
+              "href": "https://www.espn.com/soccer/match/_/gameId/401873581/japan-u17-honduras-u17",
+              "text": "Summary"
+            }
+          ],
+          "atVs": "@",
+          "gameDate": "2026-11-27T13:00Z",
+          "score": "7-0",
+          "homeTeamId": "8419",
+          "awayTeamId": "8420",
+          "homeTeamScore": "0",
+          "awayTeamScore": "7",
+          "homeAggregateScore": "0",
+          "awayAggregateScore": "0",
+          "homeShootoutScore": "0",
+          "awayShootoutScore": "0",
+          "homeTeamAdvance": "false",
+          "awayTeamAdvance": "true",
+          "gameResult": "W",
+          "matchNote": "Japan U17 advances.",
+          "competitionName": "2026 FIFA U17 World Cup",
+          "roundName": "Group Stage",
+          "leagueName": "FIFA Under-17 World Cup",
+          "leagueAbbreviation": "FIFA U-17 World Cup",
+          "opponent": {
+            "id": "8419",
+            "uid": "s:600~t:8419",
+            "displayName": "Honduras U17",
+            "abbreviation": "HON",
+            "links": [
+              {
+                "href": "https://www.espn.com/soccer/team/_/id/8419/honduras-u17",
+                "text": "Clubhouse"
+              },
+              {
+                "href": "https://www.espn.com/soccer/team/fixtures/_/id/8419/honduras-u17",
+                "text": "Fixtures"
+              }
+            ],
+            "logo": "https://a.espncdn.com/i/teamlogos/countries/500/hon.png",
+            "logos": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/countries/500/hon.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2018-06-05T12:06Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/hon.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "dark"
+                ],
+                "lastUpdated": "2018-06-05T12:06Z"
+              }
+            ]
+          },
+          "opponentLogo": "https://a.espncdn.com/i/teamlogos/countries/500/hon.png"
+        },
+        {
+          "id": "401937023",
+          "links": [
+            {
+              "href": "https://www.espn.com/soccer/match/_/gameId/401937023/japan-u17-south-korea-u17",
+              "text": "Summary"
+            }
+          ],
+          "atVs": "@",
+          "gameDate": "2026-12-01T13:00Z",
+          "score": "3-0",
+          "homeTeamId": "8414",
+          "awayTeamId": "8420",
+          "homeTeamScore": "0",
+          "awayTeamScore": "3",
+          "homeAggregateScore": "0",
+          "awayAggregateScore": "0",
+          "homeShootoutScore": "0",
+          "awayShootoutScore": "0",
+          "gameResult": "W",
+          "competitionName": "2026 FIFA U17 World Cup",
+          "roundName": "Round of 32",
+          "leagueName": "FIFA Under-17 World Cup",
+          "leagueAbbreviation": "FIFA U-17 World Cup",
+          "opponent": {
+            "id": "8414",
+            "uid": "s:600~t:8414",
+            "displayName": "South Korea U17",
+            "abbreviation": "KOR",
+            "links": [
+              {
+                "href": "https://www.espn.com/soccer/team/_/id/8414/south-korea-u17",
+                "text": "Clubhouse"
+              },
+              {
+                "href": "https://www.espn.com/soccer/team/fixtures/_/id/8414/south-korea-u17",
+                "text": "Fixtures"
+              }
+            ],
+            "logo": "https://a.espncdn.com/i/teamlogos/countries/500/kor.png",
+            "logos": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/countries/500/kor.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2023-10-25T16:19Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/kor.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "dark"
+                ],
+                "lastUpdated": "2023-10-25T16:22Z"
+              }
+            ]
+          },
+          "opponentLogo": "https://a.espncdn.com/i/teamlogos/countries/500/kor.png"
+        },
+        {
+          "id": "401937005",
+          "links": [
+            {
+              "href": "https://www.espn.com/soccer/match/_/gameId/401937005/colombia-u17-japan-u17",
+              "text": "Summary"
+            }
+          ],
+          "atVs": "vs",
+          "gameDate": "2026-12-04T16:00Z",
+          "score": "2-1",
+          "homeTeamId": "8420",
+          "awayTeamId": "18768",
+          "homeTeamScore": "2",
+          "awayTeamScore": "1",
+          "homeAggregateScore": "0",
+          "awayAggregateScore": "0",
+          "homeShootoutScore": "0",
+          "awayShootoutScore": "0",
+          "gameResult": "W",
+          "competitionName": "2026 FIFA U17 World Cup",
+          "roundName": "Round of 16",
+          "leagueName": "FIFA Under-17 World Cup",
+          "leagueAbbreviation": "FIFA U-17 World Cup",
+          "opponent": {
+            "id": "18768",
+            "uid": "s:600~t:18768",
+            "displayName": "Colombia U17",
+            "abbreviation": "COL",
+            "links": [
+              {
+                "href": "https://www.espn.com/soccer/team/_/id/18768/colombia-u17",
+                "text": "Clubhouse"
+              },
+              {
+                "href": "https://www.espn.com/soccer/team/fixtures/_/id/18768/colombia-u17",
+                "text": "Fixtures"
+              }
+            ],
+            "logo": "https://a.espncdn.com/i/teamlogos/countries/500/col.png",
+            "logos": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/countries/500/col.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2023-10-25T16:20Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/col.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "dark"
+                ],
+                "lastUpdated": "2023-10-25T16:21Z"
+              }
+            ]
+          },
+          "opponentLogo": "https://a.espncdn.com/i/teamlogos/countries/500/col.png"
+        }
+      ]
+    },
+    {
+      "displayOrder": 2,
+      "team": {
+        "id": "8415",
+        "uid": "s:600~t:8415",
+        "displayName": "France U17",
+        "abbreviation": "FRA",
+        "links": [
+          {
+            "href": "https://www.espn.com/soccer/team/_/id/8415/france-u17",
+            "text": "Clubhouse"
+          },
+          {
+            "href": "https://www.espn.com/soccer/team/fixtures/_/id/8415/france-u17",
+            "text": "Fixtures"
+          }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+        "logos": [
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "default"
+            ],
+            "lastUpdated": "2023-10-25T16:19Z"
+          },
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/fra.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "dark"
+            ],
+            "lastUpdated": "2023-10-25T16:22Z"
+          }
+        ]
+      },
+      "events": [
+        {
+          "id": "401873513",
+          "links": [
+            {
+              "href": "https://www.espn.com/soccer/match/_/gameId/401873513/haiti-u17-france-u17",
+              "text": "Summary"
+            }
+          ],
+          "atVs": "vs",
+          "gameDate": "2026-11-19T13:00Z",
+          "score": "3-1",
+          "homeTeamId": "8415",
+          "awayTeamId": "20063",
+          "homeTeamScore": "3",
+          "awayTeamScore": "1",
+          "homeAggregateScore": "0",
+          "awayAggregateScore": "0",
+          "homeShootoutScore": "0",
+          "awayShootoutScore": "0",
+          "homeTeamAdvance": "true",
+          "awayTeamAdvance": "false",
+          "gameResult": "W",
+          "matchNote": "France U17 advances.",
+          "competitionName": "2026 FIFA U17 World Cup",
+          "roundName": "Group Stage",
+          "leagueName": "FIFA Under-17 World Cup",
+          "leagueAbbreviation": "FIFA U-17 World Cup",
+          "opponent": {
+            "id": "20063",
+            "uid": "s:600~t:20063",
+            "displayName": "Haiti U17",
+            "abbreviation": "HAI",
+            "links": [
+              {
+                "href": "https://www.espn.com/soccer/team/_/id/20063/haiti-u17",
+                "text": "Clubhouse"
+              },
+              {
+                "href": "https://www.espn.com/soccer/team/fixtures/_/id/20063/haiti-u17",
+                "text": "Fixtures"
+              }
+            ],
+            "logo": "https://a.espncdn.com/i/teamlogos/countries/500/hai.png",
+            "logos": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/countries/500/hai.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2018-06-05T12:06Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/hai.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "dark"
+                ],
+                "lastUpdated": "2018-06-05T12:06Z"
+              }
+            ]
+          },
+          "opponentLogo": "https://a.espncdn.com/i/teamlogos/countries/500/hai.png"
+        },
+        {
+          "id": "401873537",
+          "links": [
+            {
+              "href": "https://www.espn.com/soccer/match/_/gameId/401873537/saudi-arabia-u17-france-u17",
+              "text": "Summary"
+            }
+          ],
+          "atVs": "vs",
+          "gameDate": "2026-11-22T13:30Z",
+          "score": "1-0",
+          "homeTeamId": "8415",
+          "awayTeamId": "130889",
+          "homeTeamScore": "0",
+          "awayTeamScore": "1",
+          "homeAggregateScore": "0",
+          "awayAggregateScore": "0",
+          "homeShootoutScore": "0",
+          "awayShootoutScore": "0",
+          "homeTeamAdvance": "false",
+          "awayTeamAdvance": "true",
+          "gameResult": "L",
+          "matchNote": "Saudi Arabia U17 advances.",
+          "competitionName": "2026 FIFA U17 World Cup",
+          "roundName": "Group Stage",
+          "leagueName": "FIFA Under-17 World Cup",
+          "leagueAbbreviation": "FIFA U-17 World Cup",
+          "opponent": {
+            "id": "130889",
+            "uid": "s:600~t:130889",
+            "displayName": "Saudi Arabia U17",
+            "abbreviation": "KSA",
+            "links": [
+              {
+                "href": "https://www.espn.com/soccer/team/_/id/130889/saudi-arabia-u17",
+                "text": "Clubhouse"
+              },
+              {
+                "href": "https://www.espn.com/soccer/team/fixtures/_/id/130889/saudi-arabia-u17",
+                "text": "Fixtures"
+              }
+            ],
+            "logo": "https://a.espncdn.com/i/teamlogos/countries/500/ksa.png",
+            "logos": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/countries/500/ksa.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2018-06-05T12:06Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/ksa.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "dark"
+                ],
+                "lastUpdated": "2018-06-05T12:06Z"
+              }
+            ]
+          },
+          "opponentLogo": "https://a.espncdn.com/i/teamlogos/countries/500/ksa.png"
+        },
+        {
+          "id": "401873565",
+          "links": [
+            {
+              "href": "https://www.espn.com/soccer/match/_/gameId/401873565/france-u17-uruguay-u17",
+              "text": "Summary"
+            }
+          ],
+          "atVs": "@",
+          "gameDate": "2026-11-25T13:30Z",
+          "score": "3-0",
+          "homeTeamId": "16445",
+          "awayTeamId": "8415",
+          "homeTeamScore": "0",
+          "awayTeamScore": "3",
+          "homeAggregateScore": "0",
+          "awayAggregateScore": "0",
+          "homeShootoutScore": "0",
+          "awayShootoutScore": "0",
+          "homeTeamAdvance": "false",
+          "awayTeamAdvance": "true",
+          "gameResult": "W",
+          "matchNote": "France U17 advances.",
+          "competitionName": "2026 FIFA U17 World Cup",
+          "roundName": "Group Stage",
+          "opponent": {
+            "id": "16445",
+            "uid": "s:600~t:16445",
+            "displayName": "Uruguay U17",
+            "abbreviation": "URU",
+            "links": [
+              {
+                "href": "https://www.espn.com/soccer/team/_/id/16445/uruguay-u17",
+                "text": "Clubhouse"
+              },
+              {
+                "href": "https://www.espn.com/soccer/team/fixtures/_/id/16445/uruguay-u17",
+                "text": "Fixtures"
+              }
+            ],
+            "logo": "https://a.espncdn.com/i/teamlogos/countries/500/uru.png",
+            "logos": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/countries/500/uru.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2023-10-25T16:21Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/uru.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "dark"
+                ],
+                "lastUpdated": "2023-11-30T17:28Z"
+              }
+            ]
+          },
+          "opponentLogo": "https://a.espncdn.com/i/teamlogos/countries/500/uru.png",
+          "leagueName": "FIFA Under-17 World Cup",
+          "leagueAbbreviation": "FIFA U-17 World Cup"
+        },
+        {
+          "id": "401937019",
+          "links": [
+            {
+              "href": "https://www.espn.com/soccer/match/_/gameId/401937019/uganda-u17-france-u17",
+              "text": "Summary"
+            }
+          ],
+          "atVs": "vs",
+          "gameDate": "2026-12-01T15:30Z",
+          "score": "1-0",
+          "homeTeamId": "8415",
+          "awayTeamId": "130890",
+          "homeTeamScore": "1",
+          "awayTeamScore": "0",
+          "homeAggregateScore": "0",
+          "awayAggregateScore": "0",
+          "homeShootoutScore": "0",
+          "awayShootoutScore": "0",
+          "gameResult": "W",
+          "competitionName": "2026 FIFA U17 World Cup",
+          "roundName": "Round of 32",
+          "leagueName": "FIFA Under-17 World Cup",
+          "leagueAbbreviation": "FIFA U-17 World Cup",
+          "opponent": {
+            "id": "130890",
+            "uid": "s:600~t:130890",
+            "displayName": "Uganda U17",
+            "abbreviation": "UGA",
+            "links": [
+              {
+                "href": "https://www.espn.com/soccer/team/_/id/130890/uganda-u17",
+                "text": "Clubhouse"
+              },
+              {
+                "href": "https://www.espn.com/soccer/team/fixtures/_/id/130890/uganda-u17",
+                "text": "Fixtures"
+              }
+            ],
+            "logo": "https://a.espncdn.com/i/teamlogos/countries/500/uga.png",
+            "logos": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/countries/500/uga.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2018-06-05T12:07Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/uga.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "dark"
+                ],
+                "lastUpdated": "2018-06-05T12:06Z"
+              }
+            ]
+          },
+          "opponentLogo": "https://a.espncdn.com/i/teamlogos/countries/500/uga.png"
+        },
+        {
+          "id": "401937030",
+          "links": [
+            {
+              "href": "https://www.espn.com/soccer/match/_/gameId/401937030/france-u17-serbia-u17",
+              "text": "Summary"
+            }
+          ],
+          "atVs": "@",
+          "gameDate": "2026-12-04T15:00Z",
+          "score": "1-0",
+          "homeTeamId": "131741",
+          "awayTeamId": "8415",
+          "homeTeamScore": "0",
+          "awayTeamScore": "1",
+          "homeAggregateScore": "0",
+          "awayAggregateScore": "0",
+          "homeShootoutScore": "0",
+          "awayShootoutScore": "0",
+          "gameResult": "W",
+          "competitionName": "2026 FIFA U17 World Cup",
+          "roundName": "Round of 16",
+          "leagueName": "FIFA Under-17 World Cup",
+          "leagueAbbreviation": "FIFA U-17 World Cup",
+          "opponent": {
+            "id": "131741",
+            "uid": "s:600~t:131741",
+            "displayName": "Serbia U17",
+            "abbreviation": "SRB",
+            "links": [
+              {
+                "href": "https://www.espn.com/soccer/team/_/id/131741/serbia-u17",
+                "text": "Clubhouse"
+              },
+              {
+                "href": "https://www.espn.com/soccer/team/fixtures/_/id/131741/serbia-u17",
+                "text": "Fixtures"
+              }
+            ],
+            "logo": "https://a.espncdn.com/i/teamlogos/countries/500/srb.png",
+            "logos": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/countries/500/srb.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2023-12-07T23:28Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/srb.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "dark"
+                ],
+                "lastUpdated": "2023-12-07T23:28Z"
+              }
+            ]
+          },
+          "opponentLogo": "https://a.espncdn.com/i/teamlogos/countries/500/srb.png"
+        }
+      ]
+    }
+  ],
+  "leaders": [
+    {
+      "team": {
+        "id": "8420",
+        "uid": "s:600~t:8420",
+        "displayName": "Japan U17",
+        "abbreviation": "JPN",
+        "links": [
+          {
+            "href": "https://www.espn.com/soccer/team/_/id/8420/japan-u17",
+            "text": "Clubhouse"
+          },
+          {
+            "href": "https://www.espn.com/soccer/team/fixtures/_/id/8420/japan-u17",
+            "text": "Fixtures"
+          }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/countries/500/jpn.png",
+        "logos": [
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/countries/500/jpn.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "default"
+            ],
+            "lastUpdated": "2023-10-25T16:21Z"
+          },
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/jpn.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "dark"
+            ],
+            "lastUpdated": "2023-10-25T16:22Z"
+          }
+        ]
+      },
+      "leaders": [
+        {
+          "name": "goalsLeaders",
+          "displayName": "Goals",
+          "leaders": [
+            {
+              "displayValue": "Matches: 5, Goals: 4",
+              "shortDisplayValue": "M: 5, G: 4: A: 1",
+              "athlete": {
+                "id": "400914",
+                "uid": "s:600~a:400914",
+                "guid": "630cf16c-e121-3848-bc35-0c0ad5e4a3aa",
+                "lastName": "Kitahara",
+                "fullName": "Maki Kitahara",
+                "displayName": "Maki Kitahara",
+                "shortName": "M. Kitahara",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/soccer/player/_/id/400914/maki-kitahara",
+                    "text": "Player Card"
+                  }
+                ],
+                "jersey": "10",
+                "position": {
+                  "name": "Midfielder",
+                  "displayName": "Midfielder",
+                  "abbreviation": "M"
+                },
+                "status": {
+                  "id": "1",
+                  "name": "Active",
+                  "type": "active",
+                  "abbreviation": "Active"
+                },
+                "jerseyImage": [
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/400914/jersey.png?darkMode=false",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  },
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/400914/jersey.png?darkMode=true",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  }
+                ]
+              },
+              "statistics": [
+                {
+                  "name": "totalGoals",
+                  "displayName": "Total Goals",
+                  "shortDisplayName": "G",
+                  "description": "The number of goals scored against the opposing team.",
+                  "abbreviation": "G",
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                {
+                  "name": "appearances",
+                  "displayName": "Appearances",
+                  "shortDisplayName": "APP",
+                  "description": "The number of times a player has made an appearance in a match.",
+                  "abbreviation": "APP",
+                  "value": 5.0,
+                  "displayValue": "5"
+                }
+              ],
+              "mainStat": {
+                "value": "4",
+                "label": "G"
+              },
+              "summary": "5 APP"
+            },
+            {
+              "displayValue": "Matches: 5, Goals: 4",
+              "shortDisplayValue": "M: 5, G: 4: A: 1",
+              "athlete": {
+                "id": "410851",
+                "uid": "s:600~a:410851",
+                "guid": "2963463c-8e3c-3a89-baea-11520a567cf9",
+                "lastName": "Saito",
+                "fullName": "Kakeru Saito",
+                "displayName": "Kakeru Saito",
+                "shortName": "K. Saito",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/soccer/player/_/id/410851/kakeru-saito",
+                    "text": "Player Card"
+                  }
+                ],
+                "jersey": "11",
+                "position": {
+                  "name": "Forward",
+                  "displayName": "Forward",
+                  "abbreviation": "F"
+                },
+                "status": {
+                  "id": "1",
+                  "name": "Active",
+                  "type": "active",
+                  "abbreviation": "Active"
+                },
+                "jerseyImage": [
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/410851/jersey.png?darkMode=false",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  },
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/410851/jersey.png?darkMode=true",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  }
+                ]
+              },
+              "statistics": [
+                {
+                  "name": "totalGoals",
+                  "displayName": "Total Goals",
+                  "shortDisplayName": "G",
+                  "description": "The number of goals scored against the opposing team.",
+                  "abbreviation": "G",
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                {
+                  "name": "appearances",
+                  "displayName": "Appearances",
+                  "shortDisplayName": "APP",
+                  "description": "The number of times a player has made an appearance in a match.",
+                  "abbreviation": "APP",
+                  "value": 5.0,
+                  "displayValue": "5"
+                }
+              ],
+              "mainStat": {
+                "value": "4",
+                "label": "G"
+              },
+              "summary": "5 APP"
+            },
+            {
+              "displayValue": "Matches: 5, Goals: 2",
+              "shortDisplayValue": "M: 5, G: 2: A: 2",
+              "athlete": {
+                "id": "5327751",
+                "uid": "s:600~a:5327751",
+                "guid": "4716b627-8f91-328f-9c0b-12f095bf1d4d",
+                "lastName": "Nakashima",
+                "fullName": "Riku Nakashima",
+                "displayName": "Riku Nakashima",
+                "shortName": "R. Nakashima",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/soccer/player/_/id/5327751/riku-nakashima",
+                    "text": "Player Card"
+                  }
+                ],
+                "jersey": "14",
+                "position": {
+                  "name": "Midfielder",
+                  "displayName": "Midfielder",
+                  "abbreviation": "M"
+                },
+                "status": {
+                  "id": "1",
+                  "name": "Active",
+                  "type": "active",
+                  "abbreviation": "Active"
+                },
+                "jerseyImage": [
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/5327751/jersey.png?darkMode=false",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  },
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/5327751/jersey.png?darkMode=true",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  }
+                ]
+              },
+              "statistics": [
+                {
+                  "name": "totalGoals",
+                  "displayName": "Total Goals",
+                  "shortDisplayName": "G",
+                  "description": "The number of goals scored against the opposing team.",
+                  "abbreviation": "G",
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                {
+                  "name": "appearances",
+                  "displayName": "Appearances",
+                  "shortDisplayName": "APP",
+                  "description": "The number of times a player has made an appearance in a match.",
+                  "abbreviation": "APP",
+                  "value": 5.0,
+                  "displayValue": "5"
+                }
+              ],
+              "mainStat": {
+                "value": "2",
+                "label": "G"
+              },
+              "summary": "5 APP"
+            }
+          ]
+        },
+        {
+          "name": "assistsLeaders",
+          "displayName": "Assists",
+          "leaders": [
+            {
+              "displayValue": "Matches: 5, Assists: 2",
+              "shortDisplayValue": "M: 5, G: 1: A: 2",
+              "athlete": {
+                "id": "405568",
+                "uid": "s:600~a:405568",
+                "guid": "ea7b196a-769a-38f5-86d2-6a29b90ad2be",
+                "lastName": "Wada",
+                "fullName": "Takeshi Wada",
+                "displayName": "Takeshi Wada",
+                "shortName": "T. Wada",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/soccer/player/_/id/405568/takeshi-wada",
+                    "text": "Player Card"
+                  }
+                ],
+                "jersey": "7",
+                "position": {
+                  "name": "Midfielder",
+                  "displayName": "Midfielder",
+                  "abbreviation": "M"
+                },
+                "status": {
+                  "id": "1",
+                  "name": "Active",
+                  "type": "active",
+                  "abbreviation": "Active"
+                },
+                "jerseyImage": [
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/405568/jersey.png?darkMode=false",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  },
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/405568/jersey.png?darkMode=true",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  }
+                ]
+              },
+              "statistics": [
+                {
+                  "name": "goalAssists",
+                  "displayName": "Assists",
+                  "shortDisplayName": "A",
+                  "description": "The number of assists.",
+                  "abbreviation": "A",
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                {
+                  "name": "appearances",
+                  "displayName": "Appearances",
+                  "shortDisplayName": "APP",
+                  "description": "The number of times a player has made an appearance in a match.",
+                  "abbreviation": "APP",
+                  "value": 5.0,
+                  "displayValue": "5"
+                }
+              ],
+              "mainStat": {
+                "value": "2",
+                "label": "A"
+              },
+              "summary": "5 APP"
+            },
+            {
+              "displayValue": "Matches: 5, Assists: 2",
+              "shortDisplayValue": "M: 5, G: 2: A: 2",
+              "athlete": {
+                "id": "5327751",
+                "uid": "s:600~a:5327751",
+                "guid": "4716b627-8f91-328f-9c0b-12f095bf1d4d",
+                "lastName": "Nakashima",
+                "fullName": "Riku Nakashima",
+                "displayName": "Riku Nakashima",
+                "shortName": "R. Nakashima",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/soccer/player/_/id/5327751/riku-nakashima",
+                    "text": "Player Card"
+                  }
+                ],
+                "jersey": "14",
+                "position": {
+                  "name": "Midfielder",
+                  "displayName": "Midfielder",
+                  "abbreviation": "M"
+                },
+                "status": {
+                  "id": "1",
+                  "name": "Active",
+                  "type": "active",
+                  "abbreviation": "Active"
+                },
+                "jerseyImage": [
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/5327751/jersey.png?darkMode=false",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  },
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/5327751/jersey.png?darkMode=true",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  }
+                ]
+              },
+              "statistics": [
+                {
+                  "name": "goalAssists",
+                  "displayName": "Assists",
+                  "shortDisplayName": "A",
+                  "description": "The number of assists.",
+                  "abbreviation": "A",
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                {
+                  "name": "appearances",
+                  "displayName": "Appearances",
+                  "shortDisplayName": "APP",
+                  "description": "The number of times a player has made an appearance in a match.",
+                  "abbreviation": "APP",
+                  "value": 5.0,
+                  "displayValue": "5"
+                }
+              ],
+              "mainStat": {
+                "value": "2",
+                "label": "A"
+              },
+              "summary": "5 APP"
+            },
+            {
+              "displayValue": "Matches: 5, Assists: 1",
+              "shortDisplayValue": "M: 5, G: 1: A: 1",
+              "athlete": {
+                "id": "422354",
+                "uid": "s:600~a:422354",
+                "guid": "0f9954ac-7f8a-38b1-8ed5-b1af83633ddc",
+                "lastName": "Kimura",
+                "fullName": "Kazato Kimura",
+                "displayName": "Kazato Kimura",
+                "shortName": "K. Kimura",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/soccer/player/_/id/422354/kazato-kimura",
+                    "text": "Player Card"
+                  }
+                ],
+                "jersey": "15",
+                "position": {
+                  "name": "Midfielder",
+                  "displayName": "Midfielder",
+                  "abbreviation": "M"
+                },
+                "status": {
+                  "id": "1",
+                  "name": "Active",
+                  "type": "active",
+                  "abbreviation": "Active"
+                },
+                "jerseyImage": [
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/422354/jersey.png?darkMode=false",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  },
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/422354/jersey.png?darkMode=true",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  }
+                ]
+              },
+              "statistics": [
+                {
+                  "name": "goalAssists",
+                  "displayName": "Assists",
+                  "shortDisplayName": "A",
+                  "description": "The number of assists.",
+                  "abbreviation": "A",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "appearances",
+                  "displayName": "Appearances",
+                  "shortDisplayName": "APP",
+                  "description": "The number of times a player has made an appearance in a match.",
+                  "abbreviation": "APP",
+                  "value": 5.0,
+                  "displayValue": "5"
+                }
+              ],
+              "mainStat": {
+                "value": "1",
+                "label": "A"
+              },
+              "summary": "5 APP"
+            }
+          ]
+        },
+        {
+          "name": "totalShots",
+          "displayName": "Total Shots",
+          "leaders": [
+            {
+              "displayValue": "18",
+              "shortDisplayValue": "18",
+              "athlete": {
+                "id": "400914",
+                "uid": "s:600~a:400914",
+                "guid": "630cf16c-e121-3848-bc35-0c0ad5e4a3aa",
+                "lastName": "Kitahara",
+                "fullName": "Maki Kitahara",
+                "displayName": "Maki Kitahara",
+                "shortName": "M. Kitahara",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/soccer/player/_/id/400914/maki-kitahara",
+                    "text": "Player Card"
+                  }
+                ],
+                "jersey": "10",
+                "position": {
+                  "name": "Midfielder",
+                  "displayName": "Midfielder",
+                  "abbreviation": "M"
+                },
+                "status": {
+                  "id": "1",
+                  "name": "Active",
+                  "type": "active",
+                  "abbreviation": "Active"
+                },
+                "jerseyImage": [
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/400914/jersey.png?darkMode=false",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  },
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/400914/jersey.png?darkMode=true",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  }
+                ]
+              }
+            },
+            {
+              "displayValue": "18",
+              "shortDisplayValue": "18",
+              "athlete": {
+                "id": "410851",
+                "uid": "s:600~a:410851",
+                "guid": "2963463c-8e3c-3a89-baea-11520a567cf9",
+                "lastName": "Saito",
+                "fullName": "Kakeru Saito",
+                "displayName": "Kakeru Saito",
+                "shortName": "K. Saito",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/soccer/player/_/id/410851/kakeru-saito",
+                    "text": "Player Card"
+                  }
+                ],
+                "jersey": "11",
+                "position": {
+                  "name": "Forward",
+                  "displayName": "Forward",
+                  "abbreviation": "F"
+                },
+                "status": {
+                  "id": "1",
+                  "name": "Active",
+                  "type": "active",
+                  "abbreviation": "Active"
+                },
+                "jerseyImage": [
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/410851/jersey.png?darkMode=false",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  },
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/410851/jersey.png?darkMode=true",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  }
+                ]
+              }
+            },
+            {
+              "displayValue": "9",
+              "shortDisplayValue": "9",
+              "athlete": {
+                "id": "405568",
+                "uid": "s:600~a:405568",
+                "guid": "ea7b196a-769a-38f5-86d2-6a29b90ad2be",
+                "lastName": "Wada",
+                "fullName": "Takeshi Wada",
+                "displayName": "Takeshi Wada",
+                "shortName": "T. Wada",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/soccer/player/_/id/405568/takeshi-wada",
+                    "text": "Player Card"
+                  }
+                ],
+                "jersey": "7",
+                "position": {
+                  "name": "Midfielder",
+                  "displayName": "Midfielder",
+                  "abbreviation": "M"
+                },
+                "status": {
+                  "id": "1",
+                  "name": "Active",
+                  "type": "active",
+                  "abbreviation": "Active"
+                },
+                "jerseyImage": [
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/405568/jersey.png?darkMode=false",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  },
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/405568/jersey.png?darkMode=true",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "accuratePasses",
+          "displayName": "Accurate Passes",
+          "leaders": [
+            {
+              "displayValue": "174",
+              "shortDisplayValue": "174",
+              "athlete": {
+                "id": "422318",
+                "uid": "s:600~a:422318",
+                "guid": "fee4f20c-cbf1-3b79-bf8c-6f6326d6bd39",
+                "lastName": "Takeuchi",
+                "fullName": "Yuzo Takeuchi",
+                "displayName": "Yuzo Takeuchi",
+                "shortName": "Y. Takeuchi",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/soccer/player/_/id/422318/yuzo-takeuchi",
+                    "text": "Player Card"
+                  }
+                ],
+                "jersey": "4",
+                "position": {
+                  "name": "Defender",
+                  "displayName": "Defender",
+                  "abbreviation": "D"
+                },
+                "status": {
+                  "id": "1",
+                  "name": "Active",
+                  "type": "active",
+                  "abbreviation": "Active"
+                },
+                "jerseyImage": [
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/422318/jersey.png?darkMode=false",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  },
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/422318/jersey.png?darkMode=true",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  }
+                ]
+              }
+            },
+            {
+              "displayValue": "163",
+              "shortDisplayValue": "163",
+              "athlete": {
+                "id": "405568",
+                "uid": "s:600~a:405568",
+                "guid": "ea7b196a-769a-38f5-86d2-6a29b90ad2be",
+                "lastName": "Wada",
+                "fullName": "Takeshi Wada",
+                "displayName": "Takeshi Wada",
+                "shortName": "T. Wada",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/soccer/player/_/id/405568/takeshi-wada",
+                    "text": "Player Card"
+                  }
+                ],
+                "jersey": "7",
+                "position": {
+                  "name": "Midfielder",
+                  "displayName": "Midfielder",
+                  "abbreviation": "M"
+                },
+                "status": {
+                  "id": "1",
+                  "name": "Active",
+                  "type": "active",
+                  "abbreviation": "Active"
+                },
+                "jerseyImage": [
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/405568/jersey.png?darkMode=false",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  },
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/405568/jersey.png?darkMode=true",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  }
+                ]
+              }
+            },
+            {
+              "displayValue": "153",
+              "shortDisplayValue": "153",
+              "athlete": {
+                "id": "422338",
+                "uid": "s:600~a:422338",
+                "guid": "d481483b-62df-3528-96e6-f6cb3266d890",
+                "lastName": "Iwatsuchi",
+                "fullName": "Sora Iwatsuchi",
+                "displayName": "Sora Iwatsuchi",
+                "shortName": "S. Iwatsuchi",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/soccer/player/_/id/422338/sora-iwatsuchi",
+                    "text": "Player Card"
+                  }
+                ],
+                "jersey": "6",
+                "position": {
+                  "name": "Midfielder",
+                  "displayName": "Midfielder",
+                  "abbreviation": "M"
+                },
+                "status": {
+                  "id": "1",
+                  "name": "Active",
+                  "type": "active",
+                  "abbreviation": "Active"
+                },
+                "jerseyImage": [
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/422338/jersey.png?darkMode=false",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  },
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/422338/jersey.png?darkMode=true",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "saves",
+          "displayName": "Saves",
+          "leaders": [
+            {
+              "displayValue": "7",
+              "shortDisplayValue": "7",
+              "athlete": {
+                "id": "422305",
+                "uid": "s:600~a:422305",
+                "guid": "e07f4d0e-b323-3fa0-bb07-0c3e8931f391",
+                "lastName": "Oshita",
+                "fullName": "Kosei Oshita",
+                "displayName": "Kosei Oshita",
+                "shortName": "K. Oshita",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/soccer/player/_/id/422305/kosei-oshita",
+                    "text": "Player Card"
+                  }
+                ],
+                "jersey": "1",
+                "position": {
+                  "name": "Goalkeeper",
+                  "displayName": "Goalkeeper",
+                  "abbreviation": "G"
+                },
+                "status": {
+                  "id": "1",
+                  "name": "Active",
+                  "type": "active",
+                  "abbreviation": "Active"
+                },
+                "jerseyImage": [
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/422305/jersey.png?darkMode=false",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  },
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/422305/jersey.png?darkMode=true",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "team": {
+        "id": "8415",
+        "uid": "s:600~t:8415",
+        "displayName": "France U17",
+        "abbreviation": "FRA",
+        "links": [
+          {
+            "href": "https://www.espn.com/soccer/team/_/id/8415/france-u17",
+            "text": "Clubhouse"
+          },
+          {
+            "href": "https://www.espn.com/soccer/team/fixtures/_/id/8415/france-u17",
+            "text": "Fixtures"
+          }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+        "logos": [
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "default"
+            ],
+            "lastUpdated": "2023-10-25T16:19Z"
+          },
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/fra.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "dark"
+            ],
+            "lastUpdated": "2023-10-25T16:22Z"
+          }
+        ]
+      },
+      "leaders": [
+        {
+          "name": "goalsLeaders",
+          "displayName": "Goals",
+          "leaders": [
+            {
+              "displayValue": "Matches: 4, Goals: 3",
+              "shortDisplayValue": "M: 4, G: 3: A: 0",
+              "athlete": {
+                "id": "422977",
+                "uid": "s:600~a:422977",
+                "guid": "4e450921-e413-3755-b1ae-f9080dd58b5b",
+                "lastName": "Merrifield",
+                "fullName": "Loan Merrifield",
+                "displayName": "Loan Merrifield",
+                "shortName": "L. Merrifield",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/soccer/player/_/id/422977/loan-merrifield",
+                    "text": "Player Card"
+                  }
+                ],
+                "jersey": "11",
+                "position": {
+                  "name": "Forward",
+                  "displayName": "Forward",
+                  "abbreviation": "F"
+                },
+                "status": {
+                  "id": "1",
+                  "name": "Active",
+                  "type": "active",
+                  "abbreviation": "Active"
+                },
+                "jerseyImage": [
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/422977/jersey.png?darkMode=false",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  },
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/422977/jersey.png?darkMode=true",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  }
+                ]
+              },
+              "statistics": [
+                {
+                  "name": "totalGoals",
+                  "displayName": "Total Goals",
+                  "shortDisplayName": "G",
+                  "description": "The number of goals scored against the opposing team.",
+                  "abbreviation": "G",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "appearances",
+                  "displayName": "Appearances",
+                  "shortDisplayName": "APP",
+                  "description": "The number of times a player has made an appearance in a match.",
+                  "abbreviation": "APP",
+                  "value": 4.0,
+                  "displayValue": "4"
+                }
+              ],
+              "mainStat": {
+                "value": "3",
+                "label": "G"
+              },
+              "summary": "4 APP"
+            },
+            {
+              "displayValue": "Matches: 5, Goals: 1",
+              "shortDisplayValue": "M: 5, G: 1: A: 0",
+              "athlete": {
+                "id": "422969",
+                "uid": "s:600~a:422969",
+                "guid": "fddc96a1-1bc8-3f96-ae75-3bd9bbe8664a",
+                "lastName": "Ammaouch",
+                "fullName": "Aymen Ammaouch",
+                "displayName": "Aymen Ammaouch",
+                "shortName": "A. Ammaouch",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/soccer/player/_/id/422969/aymen-ammaouch",
+                    "text": "Player Card"
+                  }
+                ],
+                "jersey": "17",
+                "position": {
+                  "name": "Forward",
+                  "displayName": "Forward",
+                  "abbreviation": "F"
+                },
+                "status": {
+                  "id": "1",
+                  "name": "Active",
+                  "type": "active",
+                  "abbreviation": "Active"
+                },
+                "jerseyImage": [
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/422969/jersey.png?darkMode=false",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  },
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/422969/jersey.png?darkMode=true",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  }
+                ]
+              },
+              "statistics": [
+                {
+                  "name": "totalGoals",
+                  "displayName": "Total Goals",
+                  "shortDisplayName": "G",
+                  "description": "The number of goals scored against the opposing team.",
+                  "abbreviation": "G",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "appearances",
+                  "displayName": "Appearances",
+                  "shortDisplayName": "APP",
+                  "description": "The number of times a player has made an appearance in a match.",
+                  "abbreviation": "APP",
+                  "value": 5.0,
+                  "displayValue": "5"
+                }
+              ],
+              "mainStat": {
+                "value": "1",
+                "label": "G"
+              },
+              "summary": "5 APP"
+            },
+            {
+              "displayValue": "Matches: 5, Goals: 1",
+              "shortDisplayValue": "M: 5, G: 1: A: 1",
+              "athlete": {
+                "id": "3144199",
+                "uid": "s:600~a:3144199",
+                "guid": "1f3b9223-80be-3530-9f59-93dbf4084711",
+                "lastName": "Dia Aissaoui",
+                "fullName": "Idrissa Dia Aissaoui",
+                "displayName": "Idrissa Dia Aissaoui",
+                "shortName": "I. Dia Aissaoui",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/soccer/player/_/id/3144199/idrissa-dia-aissaoui",
+                    "text": "Player Card"
+                  }
+                ],
+                "jersey": "6",
+                "position": {
+                  "name": "Midfielder",
+                  "displayName": "Midfielder",
+                  "abbreviation": "M"
+                },
+                "status": {
+                  "id": "1",
+                  "name": "Active",
+                  "type": "active",
+                  "abbreviation": "Active"
+                },
+                "jerseyImage": [
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/3144199/jersey.png?darkMode=false",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  },
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/3144199/jersey.png?darkMode=true",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  }
+                ]
+              },
+              "statistics": [
+                {
+                  "name": "totalGoals",
+                  "displayName": "Total Goals",
+                  "shortDisplayName": "G",
+                  "description": "The number of goals scored against the opposing team.",
+                  "abbreviation": "G",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "appearances",
+                  "displayName": "Appearances",
+                  "shortDisplayName": "APP",
+                  "description": "The number of times a player has made an appearance in a match.",
+                  "abbreviation": "APP",
+                  "value": 5.0,
+                  "displayValue": "5"
+                }
+              ],
+              "mainStat": {
+                "value": "1",
+                "label": "G"
+              },
+              "summary": "5 APP"
+            }
+          ]
+        },
+        {
+          "name": "assistsLeaders",
+          "displayName": "Assists",
+          "leaders": [
+            {
+              "displayValue": "Matches: 5, Assists: 2",
+              "shortDisplayValue": "M: 5, G: 1: A: 2",
+              "athlete": {
+                "id": "423008",
+                "uid": "s:600~a:423008",
+                "guid": "63a777a4-de01-36ef-9460-fd3f99ed7c03",
+                "lastName": "Tiehi",
+                "fullName": "Noha Tiehi",
+                "displayName": "Noha Tiehi",
+                "shortName": "N. Tiehi",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/soccer/player/_/id/423008/noha-tiehi",
+                    "text": "Player Card"
+                  }
+                ],
+                "jersey": "7",
+                "position": {
+                  "name": "Forward",
+                  "displayName": "Forward",
+                  "abbreviation": "F"
+                },
+                "status": {
+                  "id": "1",
+                  "name": "Active",
+                  "type": "active",
+                  "abbreviation": "Active"
+                },
+                "jerseyImage": [
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/423008/jersey.png?darkMode=false",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  },
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/423008/jersey.png?darkMode=true",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  }
+                ]
+              },
+              "statistics": [
+                {
+                  "name": "goalAssists",
+                  "displayName": "Assists",
+                  "shortDisplayName": "A",
+                  "description": "The number of assists.",
+                  "abbreviation": "A",
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                {
+                  "name": "appearances",
+                  "displayName": "Appearances",
+                  "shortDisplayName": "APP",
+                  "description": "The number of times a player has made an appearance in a match.",
+                  "abbreviation": "APP",
+                  "value": 5.0,
+                  "displayValue": "5"
+                }
+              ],
+              "mainStat": {
+                "value": "2",
+                "label": "A"
+              },
+              "summary": "5 APP"
+            },
+            {
+              "displayValue": "Matches: 5, Assists: 2",
+              "shortDisplayValue": "M: 5, G: 1: A: 2",
+              "athlete": {
+                "id": "414337",
+                "uid": "s:600~a:414337",
+                "guid": "79267a70-04fe-3a93-84a8-8ee68c00d86e",
+                "lastName": "Traore",
+                "fullName": "Aly Traore",
+                "displayName": "Aly Traore",
+                "shortName": "A. Traore",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/soccer/player/_/id/414337/aly-traore",
+                    "text": "Player Card"
+                  }
+                ],
+                "jersey": "9",
+                "position": {
+                  "name": "Forward",
+                  "displayName": "Forward",
+                  "abbreviation": "F"
+                },
+                "status": {
+                  "id": "1",
+                  "name": "Active",
+                  "type": "active",
+                  "abbreviation": "Active"
+                },
+                "jerseyImage": [
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/414337/jersey.png?darkMode=false",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  },
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/414337/jersey.png?darkMode=true",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  }
+                ]
+              },
+              "statistics": [
+                {
+                  "name": "goalAssists",
+                  "displayName": "Assists",
+                  "shortDisplayName": "A",
+                  "description": "The number of assists.",
+                  "abbreviation": "A",
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                {
+                  "name": "appearances",
+                  "displayName": "Appearances",
+                  "shortDisplayName": "APP",
+                  "description": "The number of times a player has made an appearance in a match.",
+                  "abbreviation": "APP",
+                  "value": 5.0,
+                  "displayValue": "5"
+                }
+              ],
+              "mainStat": {
+                "value": "2",
+                "label": "A"
+              },
+              "summary": "5 APP"
+            },
+            {
+              "displayValue": "Matches: 5, Assists: 1",
+              "shortDisplayValue": "M: 5, G: 1: A: 1",
+              "athlete": {
+                "id": "3144199",
+                "uid": "s:600~a:3144199",
+                "guid": "1f3b9223-80be-3530-9f59-93dbf4084711",
+                "lastName": "Dia Aissaoui",
+                "fullName": "Idrissa Dia Aissaoui",
+                "displayName": "Idrissa Dia Aissaoui",
+                "shortName": "I. Dia Aissaoui",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/soccer/player/_/id/3144199/idrissa-dia-aissaoui",
+                    "text": "Player Card"
+                  }
+                ],
+                "jersey": "6",
+                "position": {
+                  "name": "Midfielder",
+                  "displayName": "Midfielder",
+                  "abbreviation": "M"
+                },
+                "status": {
+                  "id": "1",
+                  "name": "Active",
+                  "type": "active",
+                  "abbreviation": "Active"
+                },
+                "jerseyImage": [
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/3144199/jersey.png?darkMode=false",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  },
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/3144199/jersey.png?darkMode=true",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  }
+                ]
+              },
+              "statistics": [
+                {
+                  "name": "goalAssists",
+                  "displayName": "Assists",
+                  "shortDisplayName": "A",
+                  "description": "The number of assists.",
+                  "abbreviation": "A",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "appearances",
+                  "displayName": "Appearances",
+                  "shortDisplayName": "APP",
+                  "description": "The number of times a player has made an appearance in a match.",
+                  "abbreviation": "APP",
+                  "value": 5.0,
+                  "displayValue": "5"
+                }
+              ],
+              "mainStat": {
+                "value": "1",
+                "label": "A"
+              },
+              "summary": "5 APP"
+            }
+          ]
+        },
+        {
+          "name": "totalShots",
+          "displayName": "Total Shots",
+          "leaders": [
+            {
+              "displayValue": "15",
+              "shortDisplayValue": "15",
+              "athlete": {
+                "id": "423008",
+                "uid": "s:600~a:423008",
+                "guid": "63a777a4-de01-36ef-9460-fd3f99ed7c03",
+                "lastName": "Tiehi",
+                "fullName": "Noha Tiehi",
+                "displayName": "Noha Tiehi",
+                "shortName": "N. Tiehi",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/soccer/player/_/id/423008/noha-tiehi",
+                    "text": "Player Card"
+                  }
+                ],
+                "jersey": "7",
+                "position": {
+                  "name": "Forward",
+                  "displayName": "Forward",
+                  "abbreviation": "F"
+                },
+                "status": {
+                  "id": "1",
+                  "name": "Active",
+                  "type": "active",
+                  "abbreviation": "Active"
+                },
+                "jerseyImage": [
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/423008/jersey.png?darkMode=false",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  },
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/423008/jersey.png?darkMode=true",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  }
+                ]
+              }
+            },
+            {
+              "displayValue": "11",
+              "shortDisplayValue": "11",
+              "athlete": {
+                "id": "3092892",
+                "uid": "s:600~a:3092892",
+                "guid": "ddd4bf83-f993-36de-aec8-5a156945b141",
+                "lastName": "Meïté",
+                "fullName": "Mamadou Meïté",
+                "displayName": "Mamadou Meïté",
+                "shortName": "M. Meïté",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/soccer/player/_/id/3092892/mamadou-meite",
+                    "text": "Player Card"
+                  }
+                ],
+                "jersey": "20",
+                "position": {
+                  "name": "Forward",
+                  "displayName": "Forward",
+                  "abbreviation": "F"
+                },
+                "status": {
+                  "id": "1",
+                  "name": "Active",
+                  "type": "active",
+                  "abbreviation": "Active"
+                },
+                "jerseyImage": [
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/3092892/jersey.png?darkMode=false",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  },
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/3092892/jersey.png?darkMode=true",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  }
+                ]
+              }
+            },
+            {
+              "displayValue": "11",
+              "shortDisplayValue": "11",
+              "athlete": {
+                "id": "422977",
+                "uid": "s:600~a:422977",
+                "guid": "4e450921-e413-3755-b1ae-f9080dd58b5b",
+                "lastName": "Merrifield",
+                "fullName": "Loan Merrifield",
+                "displayName": "Loan Merrifield",
+                "shortName": "L. Merrifield",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/soccer/player/_/id/422977/loan-merrifield",
+                    "text": "Player Card"
+                  }
+                ],
+                "jersey": "11",
+                "position": {
+                  "name": "Forward",
+                  "displayName": "Forward",
+                  "abbreviation": "F"
+                },
+                "status": {
+                  "id": "1",
+                  "name": "Active",
+                  "type": "active",
+                  "abbreviation": "Active"
+                },
+                "jerseyImage": [
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/422977/jersey.png?darkMode=false",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  },
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/422977/jersey.png?darkMode=true",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "accuratePasses",
+          "displayName": "Accurate Passes",
+          "leaders": [
+            {
+              "displayValue": "260",
+              "shortDisplayValue": "260",
+              "athlete": {
+                "id": "422981",
+                "uid": "s:600~a:422981",
+                "guid": "ccf6c726-d024-3099-9939-b9f2a2f09d3d",
+                "lastName": "Lemaitre",
+                "fullName": "Leo Lemaitre",
+                "displayName": "Leo Lemaitre",
+                "shortName": "L. Lemaitre",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/soccer/player/_/id/422981/leo-lemaitre",
+                    "text": "Player Card"
+                  }
+                ],
+                "jersey": "15",
+                "position": {
+                  "name": "Defender",
+                  "displayName": "Defender",
+                  "abbreviation": "D"
+                },
+                "status": {
+                  "id": "1",
+                  "name": "Active",
+                  "type": "active",
+                  "abbreviation": "Active"
+                },
+                "jerseyImage": [
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/422981/jersey.png?darkMode=false",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  },
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/422981/jersey.png?darkMode=true",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  }
+                ]
+              }
+            },
+            {
+              "displayValue": "240",
+              "shortDisplayValue": "240",
+              "athlete": {
+                "id": "161735",
+                "uid": "s:600~a:161735",
+                "guid": "e8db4b4b-84e3-afba-ef42-3dbee364ecc8",
+                "lastName": "Sylla",
+                "fullName": "Mohamed Sylla",
+                "displayName": "Mohamed Sylla",
+                "shortName": "M. Sylla",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/soccer/player/_/id/161735/mohamed-sylla",
+                    "text": "Player Card"
+                  }
+                ],
+                "jersey": "5",
+                "position": {
+                  "name": "Defender",
+                  "displayName": "Defender",
+                  "abbreviation": "D"
+                },
+                "status": {
+                  "id": "1",
+                  "name": "Active",
+                  "type": "active",
+                  "abbreviation": "Active"
+                },
+                "jerseyImage": [
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/161735/jersey.png?darkMode=false",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  },
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/161735/jersey.png?darkMode=true",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  }
+                ]
+              }
+            },
+            {
+              "displayValue": "217",
+              "shortDisplayValue": "217",
+              "athlete": {
+                "id": "422969",
+                "uid": "s:600~a:422969",
+                "guid": "fddc96a1-1bc8-3f96-ae75-3bd9bbe8664a",
+                "lastName": "Ammaouch",
+                "fullName": "Aymen Ammaouch",
+                "displayName": "Aymen Ammaouch",
+                "shortName": "A. Ammaouch",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/soccer/player/_/id/422969/aymen-ammaouch",
+                    "text": "Player Card"
+                  }
+                ],
+                "jersey": "17",
+                "position": {
+                  "name": "Forward",
+                  "displayName": "Forward",
+                  "abbreviation": "F"
+                },
+                "status": {
+                  "id": "1",
+                  "name": "Active",
+                  "type": "active",
+                  "abbreviation": "Active"
+                },
+                "jerseyImage": [
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/422969/jersey.png?darkMode=false",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  },
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/422969/jersey.png?darkMode=true",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "saves",
+          "displayName": "Saves",
+          "leaders": [
+            {
+              "displayValue": "14",
+              "shortDisplayValue": "14",
+              "athlete": {
+                "id": "422964",
+                "uid": "s:600~a:422964",
+                "guid": "a3edda71-db85-3c35-a369-0fa21df53b61",
+                "lastName": "Mouapa Mwa Meuraillo",
+                "fullName": "Thâo Mouapa Mwa Meuraillo",
+                "displayName": "Thâo Mouapa Mwa Meuraillo",
+                "shortName": "T. Mouapa Mwa Meuraillo",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/soccer/player/_/id/422964/thao-mouapa-mwa-meuraillo",
+                    "text": "Player Card"
+                  }
+                ],
+                "jersey": "1",
+                "position": {
+                  "name": "Goalkeeper",
+                  "displayName": "Goalkeeper",
+                  "abbreviation": "G"
+                },
+                "status": {
+                  "id": "1",
+                  "name": "Active",
+                  "type": "active",
+                  "abbreviation": "Active"
+                },
+                "jerseyImage": [
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/422964/jersey.png?darkMode=false",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  },
+                  {
+                    "href": "https://stitcher.espn.com/sports/soccer/leagues/fifa.world.u17/events/401937036/athletes/422964/jersey.png?darkMode=true",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "width": 1440,
+                    "height": 1440
+                  }
+                ]
+              }
+            }
+          ],
+          "advantage": true
+        }
+      ]
+    }
+  ],
+  "broadcasts": [],
+  "pickcenter": [],
+  "hasOdds": false,
+  "rosters": [
+    {
+      "homeAway": "home",
+      "winner": false,
+      "team": {
+        "id": "8420",
+        "abbreviation": "JPN",
+        "displayName": "Japan U17",
+        "color": "ed1c24",
+        "alternateColor": "ffffff",
+        "logos": [
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/countries/500/jpn.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "default"
+            ],
+            "lastUpdated": "2023-10-25T16:21Z"
+          },
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/jpn.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "dark"
+            ],
+            "lastUpdated": "2023-10-25T16:22Z"
+          }
+        ]
+      }
+    },
+    {
+      "homeAway": "away",
+      "winner": false,
+      "team": {
+        "id": "8415",
+        "abbreviation": "FRA",
+        "displayName": "France U17",
+        "color": "002f79",
+        "alternateColor": "ffffff",
+        "logos": [
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "default"
+            ],
+            "lastUpdated": "2023-10-25T16:19Z"
+          },
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/fra.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "dark"
+            ],
+            "lastUpdated": "2023-10-25T16:22Z"
+          }
+        ]
+      }
+    }
+  ],
+  "news": {
+    "header": "FIFA U-17 World Cup News",
+    "link": {
+      "language": "en",
+      "rel": [
+        "index",
+        "desktop",
+        "league"
+      ],
+      "href": "https://www.espn.com/football/league/_/name/fifa.world.u17",
+      "text": "All FIFA U-17 World Cup News",
+      "shortText": "All News",
+      "isExternal": false,
+      "isPremium": false
+    },
+    "articles": [
+      {
+        "id": 50683520,
+        "nowId": "1-50683520",
+        "contentKey": "50683520-1-5-1",
+        "dataSourceIdentifier": "108d886402768",
+        "type": "HeadlineNews",
+        "headline": "Barça's teen star sends Spain into U17 World Cup grudge tie with Argentina",
+        "description": "Young Barcelona star Ebrima Tunkara scored again as Spain beat Ireland to set up a grudge match with Argentina in the quarterfinal of the under-17 World Cup.",
+        "lastModified": "2026-12-04T13:08:52Z",
+        "published": "2026-12-04T13:08:52Z",
+        "images": [
+          {
+            "dataSourceIdentifier": "f25c206781b9d",
+            "id": 50683522,
+            "type": "header",
+            "name": "Ebrima Tunkara [1296x729]",
+            "alt": "DOHA, QATAR - NOVEMBER 30: Ebrima Tunkara of Spain celebrates scoring his team’s third goal during the FIFA U-17 World Cup Qatar 2026 match between Spain and Uzbekistan at the Aspire Zone on November 30, 2026 in Doha, Qatar. (Photo by Lewis Storey - FIFA/",
+            "credit": "Photo by Lewis Storey - FIFA/FIFA via Getty Images",
+            "height": 729,
+            "width": 1296,
+            "url": "https://a.espncdn.com/photo/2026/1204/r1755440_1296x729_16-9.jpg"
+          },
+          {
+            "type": "Media",
+            "name": "Mourinho compares Bellingham suspension to prison",
+            "caption": "Real Madrid head coach Jose Mourinho compared Jude Bellingham's suspension for their win over Real Sociedad to being \"in prison without being guilty\".",
+            "height": 324,
+            "width": 576,
+            "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1202/dm_261202_Mourinho_compares_Bellingham_suspension_to_prison/dm_261202_Mourinho_compares_Bellingham_suspension_to_prison.jpg"
+          }
+        ],
+        "categories": [
+          {
+            "id": 409224,
+            "type": "topic",
+            "guid": "52313677-19f8-b106-ec91-d8d17e6087fe",
+            "description": "news",
+            "sportId": 0,
+            "topicId": 781
+          },
+          {
+            "id": 81497,
+            "type": "league",
+            "uid": "s:600",
+            "guid": "119cfa41-71d4-39bf-a790-6273a52b0259",
+            "description": "Soccer",
+            "sportId": 600,
+            "leagueId": 600,
+            "league": {
+              "id": 600,
+              "description": "Soccer",
+              "links": {
+                "mobile": {
+                  "leagues": {
+                    "href": "https://www.espn.com/soccer/"
+                  }
+                },
+                "web": {
+                  "leagues": {
+                    "href": "https://www.espn.com/soccer/"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": 789396,
+            "type": "athlete",
+            "uid": "s:600~a:416502",
+            "guid": "3eea02f8-9d95-3a95-99a5-beadc09a6618",
+            "description": "Ebrima Tunkara",
+            "sportId": 600,
+            "athleteId": 416502,
+            "athlete": {
+              "id": 416502,
+              "description": "Ebrima Tunkara",
+              "links": {
+                "mobile": {
+                  "athletes": {
+                    "href": "https://www.espn.com/soccer/player/_/id/416502/ebrima-tunkara"
+                  }
+                },
+                "web": {
+                  "athletes": {
+                    "href": "https://www.espn.com/soccer/player/_/id/416502/ebrima-tunkara"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": 72568,
+            "type": "team",
+            "uid": "s:600~t:164",
+            "guid": "99314f68-1c92-218b-b02b-67c50ff9bc3a",
+            "description": "Spain",
+            "sportId": 600,
+            "teamId": 164,
+            "team": {
+              "id": 164,
+              "description": "Spain",
+              "abbreviation": "ESP",
+              "shortDisplayName": "Spain",
+              "links": {
+                "mobile": {
+                  "teams": {
+                    "href": "https://www.espn.com/soccer/team/_/id/164/spain"
+                  }
+                },
+                "web": {
+                  "teams": {
+                    "href": "https://www.espn.com/soccer/team/_/id/164/spain"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": 0,
+            "type": "league",
+            "uid": "s:600~l:5697",
+            "guid": "e4df010b-2ed9-4580-a62d-79518559a325",
+            "description": "FIFA Under-17 World Cup",
+            "sportId": 600,
+            "leagueId": 2288,
+            "league": {
+              "id": 5697,
+              "description": "FIFA Under-17 World Cup",
+              "abbreviation": "FIFA U-17 World Cup",
+              "links": {
+                "mobile": {
+                  "leagues": {
+                    "href": "https://www.espn.com/soccer/league/_/name/fifa.world.u17"
+                  }
+                },
+                "web": {
+                  "leagues": {
+                    "href": "https://www.espn.com/soccer/league/_/name/fifa.world.u17"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": 72569,
+            "type": "team",
+            "uid": "s:600~t:202",
+            "guid": "892f805f-fef9-c22d-8f87-ba08b1b4d256",
+            "description": "Argentina",
+            "sportId": 600,
+            "teamId": 202,
+            "team": {
+              "id": 202,
+              "description": "Argentina",
+              "abbreviation": "ARG",
+              "shortDisplayName": "Argentina",
+              "links": {
+                "mobile": {
+                  "teams": {
+                    "href": "https://www.espn.com/soccer/team/_/id/202/argentina"
+                  }
+                },
+                "web": {
+                  "teams": {
+                    "href": "https://www.espn.com/soccer/team/_/id/202/argentina"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": 702227,
+            "type": "contributor",
+            "guid": "c17bf901-3bcb-397c-8d65-b11b73233ca5",
+            "description": "Sam Marsden",
+            "slug": "sam-marsden",
+            "contributor": {
+              "id": 2911,
+              "description": "Sam Marsden"
+            }
+          }
+        ],
+        "byline": "Sam Marsden",
+        "links": {
+          "api": {
+            "self": {
+              "href": "https://content.core.api.espn.com/v1/sports/news/50683520"
+            }
+          },
+          "app": {
+            "sportscenter": {
+              "href": "sportscenter://x-callback-url/showStory?uid=50683520"
+            }
+          },
+          "mobile": {
+            "href": "http://m.espn.go.com/soccer/story?storyId=50683520"
+          },
+          "web": {
+            "href": "https://www.espn.com/soccer/story/_/id/50683520/ebrima-tunkara-spain-argentina-17-world-cup-final"
+          }
+        },
+        "premium": false
+      },
+      {
+        "id": 50586803,
+        "nowId": "1-50586803",
+        "contentKey": "50586803-1-6-1",
+        "dataSourceIdentifier": "91245f3367530",
+        "type": "Story",
+        "headline": "Dylan Tombides' legacy lives on at FIFA Under-17 World Cup",
+        "description": "As part of this year's U17 World Cup, nearly every player has been offered the chance to learn who Dylan Tombides is and the legacy his family has forged in his honour since his death.",
+        "lastModified": "2026-12-02T08:13:24Z",
+        "published": "2026-12-02T08:13:24Z",
+        "images": [
+          {
+            "dataSourceIdentifier": "1db47837bf130",
+            "id": 50587639,
+            "type": "header",
+            "name": "Dylan Tombides [1296x729]",
+            "caption": "Dylan Tombides represented Australia at the 2011 FIFA Under-17 World Cup in Mexico, scoring the winning goal in the Joeys' win over the Ivory Coast.",
+            "alt": "Dylan Tombides",
+            "credit": "Juan Mejia/LatinContent",
+            "height": 729,
+            "width": 1296,
+            "url": "https://a.espncdn.com/photo/2026/1125/r1750879_1296x729_16-9.jpg"
+          },
+          {
+            "dataSourceIdentifier": "b5aaa813d4dc9",
+            "id": 50659752,
+            "type": "header",
+            "name": "Dylan Tombides [1296x729]",
+            "caption": "Tombides made his only professional appearance for West Ham in a 2012 League Cup match against Wigan Athletic.",
+            "alt": "Dylan Tombides",
+            "credit": "Stephen Pond - PA Images",
+            "height": 729,
+            "width": 1296,
+            "url": "https://a.espncdn.com/photo/2026/1202/r1754331_1296x729_16-9.jpg"
+          },
+          {
+            "dataSourceIdentifier": "f9095977f528e",
+            "id": 50587825,
+            "type": "header",
+            "name": "Dylan Tombides [1296x729]",
+            "caption": "Tombides represented Australia for the final time at the AFC Under-22 Championship in Oman in 2014.",
+            "alt": "Dylan Tombides",
+            "credit": "Francois Nel/Getty Images",
+            "height": 729,
+            "width": 1296,
+            "url": "https://a.espncdn.com/photo/2026/1125/r1750887_1296x729_16-9.jpg"
+          },
+          {
+            "dataSourceIdentifier": "3fd3843f76895",
+            "id": 50587173,
+            "type": "header",
+            "name": "DT38 Workshop Tracy [1296x729]",
+            "caption": "Tracy and Taylor Tombides, Dylan's mother and brother, are working with FIFA Medical to help run workshops for competitors at the U17 World Cup.",
+            "credit": "Mohamed Farag - FIFA/FIFA via Getty Images",
+            "height": 729,
+            "width": 1296,
+            "url": "https://a.espncdn.com/photo/2026/1124/r1750864_1296x729_16-9.jpg"
+          },
+          {
+            "type": "Media",
+            "name": "Akon guides Australia to upset win over Argentina",
+            "caption": "Akol Akon gets Australia off to the perfect start at the FIFA U17 World Cup, taking down Argentina 2-0 in Group C.",
+            "height": 324,
+            "width": 576,
+            "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1119/dm_261119_Soccer_HIGHLIGHT_Akon_guides_Australia_to_upset_win_over_Argentina_20261120_AUS/dm_261119_Soccer_HIGHLIGHT_Akon_guides_Australia_to_upset_win_over_Argentina_20261120_AUS.jpg"
+          }
+        ],
+        "categories": [
+          {
+            "id": 72590,
+            "type": "team",
+            "uid": "s:600~t:628",
+            "guid": "e8fb3a42-a3b5-f2c8-ab0d-7b23cd7a6035",
+            "description": "Australia",
+            "sportId": 600,
+            "teamId": 628,
+            "team": {
+              "id": 628,
+              "description": "Australia",
+              "abbreviation": "AUS",
+              "shortDisplayName": "Australia",
+              "links": {
+                "mobile": {
+                  "teams": {
+                    "href": "https://www.espn.com/soccer/team/_/id/628/australia"
+                  }
+                },
+                "web": {
+                  "teams": {
+                    "href": "https://www.espn.com/soccer/team/_/id/628/australia"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": 81497,
+            "type": "league",
+            "uid": "s:600",
+            "guid": "119cfa41-71d4-39bf-a790-6273a52b0259",
+            "description": "Soccer",
+            "sportId": 600,
+            "leagueId": 600,
+            "league": {
+              "id": 600,
+              "description": "Soccer",
+              "links": {
+                "mobile": {
+                  "leagues": {
+                    "href": "https://www.espn.com/soccer/"
+                  }
+                },
+                "web": {
+                  "leagues": {
+                    "href": "https://www.espn.com/soccer/"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": 0,
+            "type": "league",
+            "uid": "s:600~l:5697",
+            "guid": "e4df010b-2ed9-4580-a62d-79518559a325",
+            "description": "FIFA Under-17 World Cup",
+            "sportId": 600,
+            "leagueId": 2288,
+            "league": {
+              "id": 5697,
+              "description": "FIFA Under-17 World Cup",
+              "abbreviation": "FIFA U-17 World Cup",
+              "links": {
+                "mobile": {
+                  "leagues": {
+                    "href": "https://www.espn.com/soccer/league/_/name/fifa.world.u17"
+                  }
+                },
+                "web": {
+                  "leagues": {
+                    "href": "https://www.espn.com/soccer/league/_/name/fifa.world.u17"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": 142290,
+            "type": "team",
+            "uid": "s:600~t:371",
+            "guid": "28c48827-3a74-9af3-21b2-f324cdb1fc01",
+            "description": "West Ham United",
+            "sportId": 600,
+            "teamId": 371,
+            "team": {
+              "id": 371,
+              "description": "West Ham United",
+              "abbreviation": "WHU",
+              "shortDisplayName": "West Ham",
+              "links": {
+                "mobile": {
+                  "teams": {
+                    "href": "https://www.espn.com/soccer/club/_/id/371/west-ham-united"
+                  }
+                },
+                "web": {
+                  "teams": {
+                    "href": "https://www.espn.com/soccer/club/_/id/371/west-ham-united"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": 33303,
+            "type": "league",
+            "uid": "s:600~l:606",
+            "guid": "34f478c4-cf9a-35da-abd5-33db021e09d2",
+            "description": "FIFA World Cup",
+            "sportId": 600,
+            "leagueId": 4,
+            "league": {
+              "id": 606,
+              "description": "FIFA World Cup",
+              "abbreviation": "FIFA World Cup",
+              "links": {
+                "mobile": {
+                  "leagues": {
+                    "href": "https://www.espn.com/soccer/worldcup/"
+                  }
+                },
+                "web": {
+                  "leagues": {
+                    "href": "https://www.espn.com/soccer/worldcup/"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "byline": "Joey Lynch",
+        "links": {
+          "api": {
+            "self": {
+              "href": "https://content.core.api.espn.com/v1/sports/news/50586803"
+            }
+          },
+          "app": {
+            "sportscenter": {
+              "href": "sportscenter://x-callback-url/showStory?uid=50586803"
+            }
+          },
+          "mobile": {
+            "href": "http://m.espn.go.com/soccer/story?storyId=50586803"
+          },
+          "web": {
+            "href": "https://www.espn.com/soccer/story/_/id/50586803/fifa-u17-world-cup-dylan-tombides-legacy-australia"
+          }
+        },
+        "premium": false
+      },
+      {
+        "id": 50659855,
+        "nowId": "1-50659855",
+        "contentKey": "50659855-1-5-1",
+        "dataSourceIdentifier": "f237953f0ae3c",
+        "type": "HeadlineNews",
+        "headline": "Senegal knocks Australia out of FIFA Under-17 World Cup",
+        "description": "Australia's FIFA Under-17 World Cup dreams are over after suffering a 2-0 loss to Senegal in the tournament's round of 32 in Qatar.",
+        "lastModified": "2026-12-02T03:48:12Z",
+        "published": "2026-12-02T03:48:12Z",
+        "images": [
+          {
+            "dataSourceIdentifier": "399f5cf3a91db",
+            "id": 50659939,
+            "type": "header",
+            "name": "Senegal celebrates [1296x729]",
+            "caption": "Senegal celebrates",
+            "alt": "Senegal celebrates",
+            "credit": "Alex Caparros - FIFA",
+            "height": 729,
+            "width": 1296,
+            "url": "https://a.espncdn.com/photo/2026/1202/r1754336_1296x729_16-9.jpg"
+          }
+        ],
+        "categories": [
+          {
+            "id": 72590,
+            "type": "team",
+            "uid": "s:600~t:628",
+            "guid": "e8fb3a42-a3b5-f2c8-ab0d-7b23cd7a6035",
+            "description": "Australia",
+            "sportId": 600,
+            "teamId": 628,
+            "team": {
+              "id": 628,
+              "description": "Australia",
+              "abbreviation": "AUS",
+              "shortDisplayName": "Australia",
+              "links": {
+                "mobile": {
+                  "teams": {
+                    "href": "https://www.espn.com/soccer/team/_/id/628/australia"
+                  }
+                },
+                "web": {
+                  "teams": {
+                    "href": "https://www.espn.com/soccer/team/_/id/628/australia"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": 81497,
+            "type": "league",
+            "uid": "s:600",
+            "guid": "119cfa41-71d4-39bf-a790-6273a52b0259",
+            "description": "Soccer",
+            "sportId": 600,
+            "leagueId": 600,
+            "league": {
+              "id": 600,
+              "description": "Soccer",
+              "links": {
+                "mobile": {
+                  "leagues": {
+                    "href": "https://www.espn.com/soccer/"
+                  }
+                },
+                "web": {
+                  "leagues": {
+                    "href": "https://www.espn.com/soccer/"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": 0,
+            "type": "league",
+            "uid": "s:600~l:5697",
+            "guid": "e4df010b-2ed9-4580-a62d-79518559a325",
+            "description": "FIFA Under-17 World Cup",
+            "sportId": 600,
+            "leagueId": 2288,
+            "league": {
+              "id": 5697,
+              "description": "FIFA Under-17 World Cup",
+              "abbreviation": "FIFA U-17 World Cup",
+              "links": {
+                "mobile": {
+                  "leagues": {
+                    "href": "https://www.espn.com/soccer/league/_/name/fifa.world.u17"
+                  }
+                },
+                "web": {
+                  "leagues": {
+                    "href": "https://www.espn.com/soccer/league/_/name/fifa.world.u17"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": 142454,
+            "type": "team",
+            "uid": "s:600~t:654",
+            "guid": "3d969454-cda7-bf55-21fb-33a8c2ca21ee",
+            "description": "Senegal",
+            "sportId": 600,
+            "teamId": 654,
+            "team": {
+              "id": 654,
+              "description": "Senegal",
+              "abbreviation": "SEN",
+              "shortDisplayName": "Senegal",
+              "links": {
+                "mobile": {
+                  "teams": {
+                    "href": "https://www.espn.com/soccer/team/_/id/654/senegal"
+                  }
+                },
+                "web": {
+                  "teams": {
+                    "href": "https://www.espn.com/soccer/team/_/id/654/senegal"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "byline": "AAP",
+        "links": {
+          "api": {
+            "self": {
+              "href": "https://content.core.api.espn.com/v1/sports/news/50659855"
+            }
+          },
+          "app": {
+            "sportscenter": {
+              "href": "sportscenter://x-callback-url/showStory?uid=50659855"
+            }
+          },
+          "mobile": {
+            "href": "http://m.espn.go.com/soccer/story?storyId=50659855"
+          },
+          "web": {
+            "href": "https://www.espn.com/soccer/story/_/id/50659855/senegal-knocks-australia-fifa-17-world-cup"
+          }
+        },
+        "premium": false
+      },
+      {
+        "id": 50601919,
+        "nowId": "1-50601919",
+        "contentKey": "50601919-1-5-1",
+        "dataSourceIdentifier": "5f5f5cf4c6a6a",
+        "type": "HeadlineNews",
+        "headline": "Unbeaten Australia reach the FIFA U17 World Cup knockouts",
+        "description": "Australia have topped Group C at the FIFA Under-17 World Cup after rallying from a two-goal deficit to draw with Mozambique on Wednesday.",
+        "lastModified": "2026-11-26T05:27:58Z",
+        "published": "2026-11-26T05:27:58Z",
+        "images": [
+          {
+            "dataSourceIdentifier": "d60d8ec49edaa",
+            "id": 50601950,
+            "type": "header",
+            "name": "Australia celebrates [1296x729]",
+            "caption": "Australia celebrates",
+            "alt": "Australia celebrates",
+            "credit": "Mohamed Farag - FIFA",
+            "height": 729,
+            "width": 1296,
+            "url": "https://a.espncdn.com/photo/2026/1126/r1751527_1296x729_16-9.jpg"
+          },
+          {
+            "type": "Media",
+            "name": "Akon guides Australia to upset win over Argentina",
+            "caption": "Akol Akon gets Australia off to the perfect start at the FIFA U17 World Cup, taking down Argentina 2-0 in Group C.",
+            "height": 324,
+            "width": 576,
+            "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1119/dm_261119_Soccer_HIGHLIGHT_Akon_guides_Australia_to_upset_win_over_Argentina_20261120_AUS/dm_261119_Soccer_HIGHLIGHT_Akon_guides_Australia_to_upset_win_over_Argentina_20261120_AUS.jpg"
+          }
+        ],
+        "categories": [
+          {
+            "id": 72590,
+            "type": "team",
+            "uid": "s:600~t:628",
+            "guid": "e8fb3a42-a3b5-f2c8-ab0d-7b23cd7a6035",
+            "description": "Australia",
+            "sportId": 600,
+            "teamId": 628,
+            "team": {
+              "id": 628,
+              "description": "Australia",
+              "abbreviation": "AUS",
+              "shortDisplayName": "Australia",
+              "links": {
+                "mobile": {
+                  "teams": {
+                    "href": "https://www.espn.com/soccer/team/_/id/628/australia"
+                  }
+                },
+                "web": {
+                  "teams": {
+                    "href": "https://www.espn.com/soccer/team/_/id/628/australia"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": 81497,
+            "type": "league",
+            "uid": "s:600",
+            "guid": "119cfa41-71d4-39bf-a790-6273a52b0259",
+            "description": "Soccer",
+            "sportId": 600,
+            "leagueId": 600,
+            "league": {
+              "id": 600,
+              "description": "Soccer",
+              "links": {
+                "mobile": {
+                  "leagues": {
+                    "href": "https://www.espn.com/soccer/"
+                  }
+                },
+                "web": {
+                  "leagues": {
+                    "href": "https://www.espn.com/soccer/"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": 0,
+            "type": "league",
+            "uid": "s:600~l:5697",
+            "guid": "e4df010b-2ed9-4580-a62d-79518559a325",
+            "description": "FIFA Under-17 World Cup",
+            "sportId": 600,
+            "leagueId": 2288,
+            "league": {
+              "id": 5697,
+              "description": "FIFA Under-17 World Cup",
+              "abbreviation": "FIFA U-17 World Cup",
+              "links": {
+                "mobile": {
+                  "leagues": {
+                    "href": "https://www.espn.com/soccer/league/_/name/fifa.world.u17"
+                  }
+                },
+                "web": {
+                  "leagues": {
+                    "href": "https://www.espn.com/soccer/league/_/name/fifa.world.u17"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": 378774,
+            "type": "topic",
+            "guid": "ba5f2d73-8774-d797-fce6-125fcd2a73ef",
+            "description": "news - au football",
+            "sportId": 0,
+            "topicId": 730
+          },
+          {
+            "id": 142335,
+            "type": "team",
+            "uid": "s:600~t:8939",
+            "guid": "3796bbb1-0afc-b1a1-976a-3d7eb4163692",
+            "description": "Mozambique",
+            "sportId": 600,
+            "teamId": 8939,
+            "team": {
+              "id": 8939,
+              "description": "Mozambique",
+              "abbreviation": "MOZ",
+              "shortDisplayName": "Mozambique",
+              "links": {
+                "mobile": {
+                  "teams": {
+                    "href": "https://www.espn.com/soccer/team/_/id/8939/mozambique"
+                  }
+                },
+                "web": {
+                  "teams": {
+                    "href": "https://www.espn.com/soccer/team/_/id/8939/mozambique"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "byline": "AAP",
+        "links": {
+          "api": {
+            "self": {
+              "href": "https://content.core.api.espn.com/v1/sports/news/50601919"
+            }
+          },
+          "app": {
+            "sportscenter": {
+              "href": "sportscenter://x-callback-url/showStory?uid=50601919"
+            }
+          },
+          "mobile": {
+            "href": "http://m.espn.go.com/soccer/story?storyId=50601919"
+          },
+          "web": {
+            "href": "https://www.espn.com/soccer/story/_/id/50601919/unbeaten-australia-reach-fifa-u17-world-cup-knockouts"
+          }
+        },
+        "premium": false
+      },
+      {
+        "id": 50567309,
+        "nowId": "1-50567309",
+        "contentKey": "50567309-1-5-1",
+        "dataSourceIdentifier": "ebfafee6b231e",
+        "type": "HeadlineNews",
+        "headline": "Joeys held by Denmark at U17 FIFA World Cup, eye knockouts",
+        "description": "The Joeys will have to play a slightly nervy final group match before guaranteeing their spot in the knockout stages at the FIFA Under-17 World Cup following a frustrating goalless draw against Denmark on Sunday.",
+        "lastModified": "2026-11-23T00:43:05Z",
+        "published": "2026-11-23T00:43:05Z",
+        "images": [
+          {
+            "dataSourceIdentifier": "b76c13ffddb0a",
+            "id": 50567451,
+            "type": "header",
+            "name": "Akol Akon and Ishaq Holalam [1296x729]",
+            "caption": "Akol Akon and Ishaq Holalam",
+            "alt": "Akol Akon and Ishaq Holalam",
+            "credit": "Lewis Storey - FIFA",
+            "height": 729,
+            "width": 1296,
+            "url": "https://a.espncdn.com/photo/2026/1123/r1749925_1296x729_16-9.jpg"
+          },
+          {
+            "type": "Media",
+            "name": "Akon guides Australia to upset win over Argentina",
+            "caption": "Akol Akon gets Australia off to the perfect start at the FIFA U17 World Cup, taking down Argentina 2-0 in Group C.",
+            "height": 324,
+            "width": 576,
+            "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1119/dm_261119_Soccer_HIGHLIGHT_Akon_guides_Australia_to_upset_win_over_Argentina_20261120_AUS/dm_261119_Soccer_HIGHLIGHT_Akon_guides_Australia_to_upset_win_over_Argentina_20261120_AUS.jpg"
+          }
+        ],
+        "categories": [
+          {
+            "id": 72590,
+            "type": "team",
+            "uid": "s:600~t:628",
+            "guid": "e8fb3a42-a3b5-f2c8-ab0d-7b23cd7a6035",
+            "description": "Australia",
+            "sportId": 600,
+            "teamId": 628,
+            "team": {
+              "id": 628,
+              "description": "Australia",
+              "abbreviation": "AUS",
+              "shortDisplayName": "Australia",
+              "links": {
+                "mobile": {
+                  "teams": {
+                    "href": "https://www.espn.com/soccer/team/_/id/628/australia"
+                  }
+                },
+                "web": {
+                  "teams": {
+                    "href": "https://www.espn.com/soccer/team/_/id/628/australia"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": 81497,
+            "type": "league",
+            "uid": "s:600",
+            "guid": "119cfa41-71d4-39bf-a790-6273a52b0259",
+            "description": "Soccer",
+            "sportId": 600,
+            "leagueId": 600,
+            "league": {
+              "id": 600,
+              "description": "Soccer",
+              "links": {
+                "mobile": {
+                  "leagues": {
+                    "href": "https://www.espn.com/soccer/"
+                  }
+                },
+                "web": {
+                  "leagues": {
+                    "href": "https://www.espn.com/soccer/"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": 72585,
+            "type": "team",
+            "uid": "s:600~t:479",
+            "guid": "23dd2d21-d64c-2f6e-92e8-bf5e6ea92048",
+            "description": "Denmark",
+            "sportId": 600,
+            "teamId": 479,
+            "team": {
+              "id": 479,
+              "description": "Denmark",
+              "abbreviation": "DEN",
+              "shortDisplayName": "Denmark",
+              "links": {
+                "mobile": {
+                  "teams": {
+                    "href": "https://www.espn.com/soccer/team/_/id/479/denmark"
+                  }
+                },
+                "web": {
+                  "teams": {
+                    "href": "https://www.espn.com/soccer/team/_/id/479/denmark"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": 0,
+            "type": "league",
+            "uid": "s:600~l:5697",
+            "guid": "e4df010b-2ed9-4580-a62d-79518559a325",
+            "description": "FIFA Under-17 World Cup",
+            "sportId": 600,
+            "leagueId": 2288,
+            "league": {
+              "id": 5697,
+              "description": "FIFA Under-17 World Cup",
+              "abbreviation": "FIFA U-17 World Cup",
+              "links": {
+                "mobile": {
+                  "leagues": {
+                    "href": "https://www.espn.com/soccer/league/_/name/fifa.world.u17"
+                  }
+                },
+                "web": {
+                  "leagues": {
+                    "href": "https://www.espn.com/soccer/league/_/name/fifa.world.u17"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "byline": "AAP",
+        "links": {
+          "api": {
+            "self": {
+              "href": "https://content.core.api.espn.com/v1/sports/news/50567309"
+            }
+          },
+          "app": {
+            "sportscenter": {
+              "href": "sportscenter://x-callback-url/showStory?uid=50567309"
+            }
+          },
+          "mobile": {
+            "href": "http://m.espn.go.com/soccer/story?storyId=50567309"
+          },
+          "web": {
+            "href": "https://www.espn.com/soccer/story/_/id/50567309/joeys-held-denmark-u17-fifa-world-cup-eye-knockouts"
+          }
+        },
+        "premium": false
+      },
+      {
+        "id": 50556106,
+        "nowId": "1-50556106",
+        "contentKey": "50556106-1-6-1",
+        "dataSourceIdentifier": "1c29dd1aa8b2a",
+        "type": "Story",
+        "headline": "Man Utd's Jariyah Shah giving the Joeys a bounce at U17 World Cup",
+        "description": "Manchester United midfielder Jariyah Shah is embracing life with the Joeys as he chases World Cup success on football's biggest youth stage.",
+        "lastModified": "2026-11-22T01:51:27Z",
+        "published": "2026-11-22T01:51:27Z",
+        "images": [
+          {
+            "dataSourceIdentifier": "7062a9e755355",
+            "id": 50556515,
+            "type": "header",
+            "name": "Jariyah Shah [1296x729]",
+            "caption": "Jariyah Shah",
+            "alt": "Jariyah Shah",
+            "credit": "Ash Donelon/Manchester United",
+            "height": 729,
+            "width": 1296,
+            "url": "https://a.espncdn.com/photo/2026/1122/r1749364_1296x729_16-9.jpg"
+          },
+          {
+            "dataSourceIdentifier": "72c640c906e48",
+            "id": 50556566,
+            "type": "header",
+            "name": "Joeys celebrate [1296x729]",
+            "caption": "Joeys celebrate",
+            "alt": "Joeys celebrate",
+            "credit": "Alex Caparros - FIFA",
+            "height": 729,
+            "width": 1296,
+            "url": "https://a.espncdn.com/photo/2026/1122/r1749366_2_1296x729_16-9.jpg"
+          },
+          {
+            "type": "Media",
+            "name": "Akon guides Australia to upset win over Argentina",
+            "caption": "Akol Akon gets Australia off to the perfect start at the FIFA U17 World Cup, taking down Argentina 2-0 in Group C.",
+            "height": 324,
+            "width": 576,
+            "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1119/dm_261119_Soccer_HIGHLIGHT_Akon_guides_Australia_to_upset_win_over_Argentina_20261120_AUS/dm_261119_Soccer_HIGHLIGHT_Akon_guides_Australia_to_upset_win_over_Argentina_20261120_AUS.jpg"
+          }
+        ],
+        "categories": [
+          {
+            "id": 72590,
+            "type": "team",
+            "uid": "s:600~t:628",
+            "guid": "e8fb3a42-a3b5-f2c8-ab0d-7b23cd7a6035",
+            "description": "Australia",
+            "sportId": 600,
+            "teamId": 628,
+            "team": {
+              "id": 628,
+              "description": "Australia",
+              "abbreviation": "AUS",
+              "shortDisplayName": "Australia",
+              "links": {
+                "mobile": {
+                  "teams": {
+                    "href": "https://www.espn.com/soccer/team/_/id/628/australia"
+                  }
+                },
+                "web": {
+                  "teams": {
+                    "href": "https://www.espn.com/soccer/team/_/id/628/australia"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": 81497,
+            "type": "league",
+            "uid": "s:600",
+            "guid": "119cfa41-71d4-39bf-a790-6273a52b0259",
+            "description": "Soccer",
+            "sportId": 600,
+            "leagueId": 600,
+            "league": {
+              "id": 600,
+              "description": "Soccer",
+              "links": {
+                "mobile": {
+                  "leagues": {
+                    "href": "https://www.espn.com/soccer/"
+                  }
+                },
+                "web": {
+                  "leagues": {
+                    "href": "https://www.espn.com/soccer/"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": 142292,
+            "type": "team",
+            "uid": "s:600~t:360",
+            "guid": "6ebc2fd0-35d3-733b-5666-b75035a3bce9",
+            "description": "Manchester United",
+            "sportId": 600,
+            "teamId": 360,
+            "team": {
+              "id": 360,
+              "description": "Manchester United",
+              "abbreviation": "MAN",
+              "shortDisplayName": "Man Utd",
+              "links": {
+                "mobile": {
+                  "teams": {
+                    "href": "https://www.espn.com/soccer/club/_/id/360/manchester-united"
+                  }
+                },
+                "web": {
+                  "teams": {
+                    "href": "https://www.espn.com/soccer/club/_/id/360/manchester-united"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": 0,
+            "type": "league",
+            "uid": "s:600~l:5697",
+            "guid": "e4df010b-2ed9-4580-a62d-79518559a325",
+            "description": "FIFA Under-17 World Cup",
+            "sportId": 600,
+            "leagueId": 2288,
+            "league": {
+              "id": 5697,
+              "description": "FIFA Under-17 World Cup",
+              "abbreviation": "FIFA U-17 World Cup",
+              "links": {
+                "mobile": {
+                  "leagues": {
+                    "href": "https://www.espn.com/soccer/league/_/name/fifa.world.u17"
+                  }
+                },
+                "web": {
+                  "leagues": {
+                    "href": "https://www.espn.com/soccer/league/_/name/fifa.world.u17"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "byline": "Joey Lynch",
+        "links": {
+          "api": {
+            "self": {
+              "href": "https://content.core.api.espn.com/v1/sports/news/50556106"
+            }
+          },
+          "app": {
+            "sportscenter": {
+              "href": "sportscenter://x-callback-url/showStory?uid=50556106"
+            }
+          },
+          "mobile": {
+            "href": "http://m.espn.go.com/soccer/story?storyId=50556106"
+          },
+          "web": {
+            "href": "https://www.espn.com/soccer/story/_/id/50556106/man-utds-jariyah-shah-giving-joeys-bounce-u17-world-cup"
+          }
+        },
+        "premium": false
+      }
+    ]
+  },
+  "header": {
+    "id": "401937036",
+    "uid": "s:600~l:5697~e:401937036",
+    "season": {
+      "year": 2026,
+      "current": true,
+      "type": 14192,
+      "name": "2026 FIFA U17 World Cup, Quarterfinals"
+    },
+    "timeValid": true,
+    "competitions": [
+      {
+        "id": "401937036",
+        "uid": "s:600~l:5697~e:401937036~c:401937036",
+        "date": "2026-12-07T13:00Z",
+        "neutralSite": false,
+        "conferenceCompetition": false,
+        "boxscoreAvailable": true,
+        "commentaryAvailable": false,
+        "liveAvailable": false,
+        "onWatchESPN": false,
+        "recent": false,
+        "wallclockAvailable": false,
+        "boxscoreSource": "full",
+        "playByPlaySource": "full",
+        "competitors": [
+          {
+            "id": "8420",
+            "uid": "s:600~t:8420",
+            "order": 0,
+            "homeAway": "home",
+            "winner": false,
+            "team": {
+              "id": "8420",
+              "guid": "b22b6536-04f2-9835-b9f4-674cbb633a28",
+              "uid": "s:600~t:8420",
+              "location": "Japan U17",
+              "name": "Japan U17",
+              "abbreviation": "JPN",
+              "displayName": "Japan U17",
+              "shortDisplayName": "Japan",
+              "color": "ed1c24",
+              "alternateColor": "ffffff",
+              "logos": [
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/countries/500/jpn.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "default"
+                  ],
+                  "lastUpdated": "2023-10-25T16:21Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/jpn.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "dark"
+                  ],
+                  "lastUpdated": "2023-10-25T16:22Z"
+                }
+              ],
+              "groups": {
+                "name": "FIFA Under-17 World Cup"
+              },
+              "links": [
+                {
+                  "rel": [
+                    "clubhouse",
+                    "desktop",
+                    "team"
+                  ],
+                  "href": "https://www.espn.com/soccer/team/_/id/8420/japan-u17",
+                  "text": "Clubhouse"
+                }
+              ],
+              "form": "DWWLL"
+            },
+            "record": [],
+            "possession": false
+          },
+          {
+            "id": "8415",
+            "uid": "s:600~t:8415",
+            "order": 1,
+            "homeAway": "away",
+            "winner": false,
+            "team": {
+              "id": "8415",
+              "guid": "e9cc7fa5-3e66-75dd-d1c1-1a2f41a6943f",
+              "uid": "s:600~t:8415",
+              "location": "France U17",
+              "name": "France U17",
+              "abbreviation": "FRA",
+              "displayName": "France U17",
+              "shortDisplayName": "France ",
+              "color": "002f79",
+              "alternateColor": "ffffff",
+              "logos": [
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "default"
+                  ],
+                  "lastUpdated": "2023-10-25T16:19Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/fra.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "dark"
+                  ],
+                  "lastUpdated": "2023-10-25T16:22Z"
+                }
+              ],
+              "groups": {
+                "name": "FIFA Under-17 World Cup"
+              },
+              "links": [
+                {
+                  "rel": [
+                    "clubhouse",
+                    "desktop",
+                    "team"
+                  ],
+                  "href": "https://www.espn.com/soccer/team/_/id/8415/france-u17",
+                  "text": "Clubhouse"
+                }
+              ],
+              "form": "WWWLW"
+            },
+            "record": [],
+            "possession": false
+          }
+        ],
+        "notes": [],
+        "status": {
+          "type": {
+            "id": "1",
+            "name": "STATUS_SCHEDULED",
+            "state": "pre",
+            "completed": false,
+            "description": "Scheduled",
+            "detail": "Mon, December 7th at 8:00 AM EST",
+            "shortDetail": "12/7 - 8:00 AM EST"
+          }
+        },
+        "broadcasts": [],
+        "groups": {
+          "id": "1",
+          "name": "Group A",
+          "abbreviation": "Group A"
+        },
+        "isFinal": false,
+        "isThirdPlace": false,
+        "altGameNote": "FIFA U-17 World Cup, Quarterfinals",
+        "boxscoreMinutes": false,
+        "shotMapAvailable": true
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "summary",
+          "desktop",
+          "event"
+        ],
+        "href": "https://www.espn.com/soccer/match/_/gameId/401937036/france-u17-japan-u17",
+        "text": "Summary",
+        "shortText": "Summary",
+        "isExternal": false,
+        "isPremium": false
+      }
+    ],
+    "league": {
+      "id": "5697",
+      "uid": "s:600~l:5697",
+      "name": "FIFA Under-17 World Cup",
+      "abbreviation": "FIFA U-17 World Cup",
+      "shortName": "FIFA U-17 World Cup",
+      "midsizeName": "FIFA.WORLD.U17",
+      "slug": "fifa.world.u17",
+      "isTournament": true,
+      "links": [
+        {
+          "rel": [
+            "index",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/soccer/league/_/name/fifa.world.u17",
+          "text": "Index"
+        },
+        {
+          "rel": [
+            "index",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:5697",
+          "text": "Index"
+        },
+        {
+          "rel": [
+            "schedule",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/soccer/schedule/_/league/fifa.world.u17",
+          "text": "Schedule"
+        },
+        {
+          "rel": [
+            "schedule",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:5697&section=scores",
+          "text": "Schedule"
+        },
+        {
+          "rel": [
+            "standings",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/soccer/table/_/league/fifa.world.u17",
+          "text": "Standings"
+        },
+        {
+          "rel": [
+            "standings",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:5697&section=standings",
+          "text": "Standings"
+        },
+        {
+          "rel": [
+            "scores",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/soccer/scoreboard/_/league/fifa.world.u17",
+          "text": "Scores"
+        },
+        {
+          "rel": [
+            "scores",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:5697&section=scores",
+          "text": "Scores"
+        },
+        {
+          "rel": [
+            "stats",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/soccer/stats/_/league/fifa.world.u17",
+          "text": "Stats"
+        },
+        {
+          "rel": [
+            "stats",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:5697&section=stats",
+          "text": "Stats"
+        },
+        {
+          "rel": [
+            "teams",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/soccer/teams/_/league/fifa.world.u17",
+          "text": "Teams"
+        }
+      ],
+      "logos": [
+        {
+          "href": "https://a.espncdn.com/i/leaguelogos/soccer/500/2288.png",
+          "rel": [
+            "full",
+            "default"
+          ]
+        },
+        {
+          "href": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/2288.png",
+          "rel": [
+            "full",
+            "dark"
+          ]
+        }
+      ]
+    },
+    "linksv4": [
+      {
+        "rel": [
+          "summary",
+          "desktop",
+          "event"
+        ],
+        "href": "https://www.espn.com/soccer/match/_/gameId/401937036/france-u17-japan-u17",
+        "text": "Gamecast",
+        "shortText": "Summary",
+        "isExternal": false,
+        "isPremium": false
+      }
+    ]
+  },
+  "wallclockAvailable": false,
+  "seasonseries": [
+    {
+      "type": "head-to-head",
+      "title": "Japan U17 vs. France U17",
+      "summary": "FRA leads series 2-0-1",
+      "completed": false,
+      "totalCompetitions": 3,
+      "seriesLabel": "Head-to-Head",
+      "seriesScore": "0-1-2",
+      "shortSummary": "Last 3 Matchups",
+      "events": [
+        {
+          "id": "489278",
+          "uid": "s:600~l:5697~e:489278~c:489278",
+          "date": "2017-10-11T11:30:00Z",
+          "timeValid": true,
+          "status": "post",
+          "statusType": {
+            "id": "28",
+            "name": "STATUS_FULL_TIME",
+            "state": "post",
+            "completed": true,
+            "description": "Full Time",
+            "detail": "FT",
+            "shortDetail": "FT"
+          },
+          "neutralSite": false,
+          "competitors": [
+            {
+              "homeAway": "home",
+              "winner": true,
+              "team": {
+                "id": "8415",
+                "uid": "s:600~t:8415",
+                "displayName": "France U17",
+                "abbreviation": "FRA",
+                "links": [
+                  {
+                    "href": "https://www.espn.com/soccer/team/_/id/8415/france-u17",
+                    "text": "Clubhouse"
+                  },
+                  {
+                    "href": "https://www.espn.com/soccer/team/fixtures/_/id/8415/france-u17",
+                    "text": "Fixtures"
+                  }
+                ],
+                "logo": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+                "logos": [
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "lastUpdated": "2023-10-25T16:19Z"
+                  },
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/fra.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "lastUpdated": "2023-10-25T16:22Z"
+                  }
+                ]
+              },
+              "score": "2"
+            },
+            {
+              "homeAway": "away",
+              "winner": false,
+              "team": {
+                "id": "8420",
+                "uid": "s:600~t:8420",
+                "displayName": "Japan U17",
+                "abbreviation": "JPN",
+                "links": [
+                  {
+                    "href": "https://www.espn.com/soccer/team/_/id/8420/japan-u17",
+                    "text": "Clubhouse"
+                  },
+                  {
+                    "href": "https://www.espn.com/soccer/team/fixtures/_/id/8420/japan-u17",
+                    "text": "Fixtures"
+                  }
+                ],
+                "logo": "https://a.espncdn.com/i/teamlogos/countries/500/jpn.png",
+                "logos": [
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500/jpn.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "lastUpdated": "2023-10-25T16:21Z"
+                  },
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/jpn.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "lastUpdated": "2023-10-25T16:22Z"
+                  }
+                ]
+              },
+              "score": "1"
+            }
+          ],
+          "links": [
+            {
+              "language": "en-US",
+              "rel": [
+                "summary",
+                "desktop",
+                "event"
+              ],
+              "href": "https://www.espn.com/soccer/match/_/gameId/489278/japan-u17-france-u17",
+              "text": "Summary",
+              "shortText": "Summary",
+              "isExternal": false,
+              "isPremium": false
+            },
+            {
+              "language": "en-US",
+              "rel": [
+                "summary",
+                "mobile",
+                "event"
+              ],
+              "href": "https://m.espn.com/soccer/match?gameId=489278&action=summary",
+              "text": "Summary",
+              "shortText": "Summary",
+              "isExternal": false,
+              "isPremium": false
+            },
+            {
+              "language": "en-US",
+              "rel": [
+                "summary",
+                "sportscenter",
+                "app",
+                "event"
+              ],
+              "href": "sportscenter://x-callback-url/showGame?sportName=soccer&leagueAbbrev=fifa.world.u17&gameId=489278",
+              "text": "Summary",
+              "shortText": "Summary",
+              "isExternal": false,
+              "isPremium": false
+            },
+            {
+              "language": "en-US",
+              "rel": [
+                "livestandings",
+                "desktop",
+                "event"
+              ],
+              "href": "https://www.espn.com/soccer/table/_/gameId/489278",
+              "text": "Live Table",
+              "shortText": "Live Table",
+              "isExternal": false,
+              "isPremium": false
+            }
+          ],
+          "competitionName": "2017 U17 World Cup",
+          "roundName": "Group Stage"
+        },
+        {
+          "id": "317519",
+          "uid": "s:600~l:5697~e:317519~c:317519",
+          "date": "2011-06-21T20:00:00Z",
+          "timeValid": true,
+          "status": "post",
+          "statusType": {
+            "id": "28",
+            "name": "STATUS_FULL_TIME",
+            "state": "post",
+            "completed": true,
+            "description": "Full Time",
+            "detail": "FT",
+            "shortDetail": "FT"
+          },
+          "neutralSite": false,
+          "competitors": [
+            {
+              "homeAway": "home",
+              "winner": false,
+              "team": {
+                "id": "8420",
+                "uid": "s:600~t:8420",
+                "displayName": "Japan U17",
+                "abbreviation": "JPN",
+                "links": [
+                  {
+                    "href": "https://www.espn.com/soccer/team/_/id/8420/japan-u17",
+                    "text": "Clubhouse"
+                  },
+                  {
+                    "href": "https://www.espn.com/soccer/team/fixtures/_/id/8420/japan-u17",
+                    "text": "Fixtures"
+                  }
+                ],
+                "logo": "https://a.espncdn.com/i/teamlogos/countries/500/jpn.png",
+                "logos": [
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500/jpn.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "lastUpdated": "2023-10-25T16:21Z"
+                  },
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/jpn.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "lastUpdated": "2023-10-25T16:22Z"
+                  }
+                ]
+              },
+              "score": "1"
+            },
+            {
+              "homeAway": "away",
+              "winner": false,
+              "team": {
+                "id": "8415",
+                "uid": "s:600~t:8415",
+                "displayName": "France U17",
+                "abbreviation": "FRA",
+                "links": [
+                  {
+                    "href": "https://www.espn.com/soccer/team/_/id/8415/france-u17",
+                    "text": "Clubhouse"
+                  },
+                  {
+                    "href": "https://www.espn.com/soccer/team/fixtures/_/id/8415/france-u17",
+                    "text": "Fixtures"
+                  }
+                ],
+                "logo": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+                "logos": [
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "lastUpdated": "2023-10-25T16:19Z"
+                  },
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/fra.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "lastUpdated": "2023-10-25T16:22Z"
+                  }
+                ]
+              },
+              "score": "1"
+            }
+          ],
+          "links": [
+            {
+              "language": "en-US",
+              "rel": [
+                "summary",
+                "desktop",
+                "event"
+              ],
+              "href": "https://www.espn.com/soccer/match/_/gameId/317519/france-u17-japan-u17",
+              "text": "Summary",
+              "shortText": "Summary",
+              "isExternal": false,
+              "isPremium": false
+            },
+            {
+              "language": "en-US",
+              "rel": [
+                "summary",
+                "mobile",
+                "event"
+              ],
+              "href": "https://m.espn.com/soccer/match?gameId=317519&action=summary",
+              "text": "Summary",
+              "shortText": "Summary",
+              "isExternal": false,
+              "isPremium": false
+            },
+            {
+              "language": "en-US",
+              "rel": [
+                "summary",
+                "sportscenter",
+                "app",
+                "event"
+              ],
+              "href": "sportscenter://x-callback-url/showGame?sportName=soccer&leagueAbbrev=fifa.world.u17&gameId=317519",
+              "text": "Summary",
+              "shortText": "Summary",
+              "isExternal": false,
+              "isPremium": false
+            },
+            {
+              "language": "en-US",
+              "rel": [
+                "livestandings",
+                "desktop",
+                "event"
+              ],
+              "href": "https://www.espn.com/soccer/table/_/gameId/317519",
+              "text": "Live Table",
+              "shortText": "Live Table",
+              "isExternal": false,
+              "isPremium": false
+            }
+          ],
+          "competitionName": "2011 U17 World Cup",
+          "roundName": "Group Stage"
+        },
+        {
+          "id": "226878",
+          "uid": "s:600~l:5697~e:226878~c:226878",
+          "date": "2007-08-25T10:00:00Z",
+          "timeValid": true,
+          "status": "post",
+          "statusType": {
+            "id": "28",
+            "name": "STATUS_FULL_TIME",
+            "state": "post",
+            "completed": true,
+            "description": "Full Time",
+            "detail": "FT",
+            "shortDetail": "FT"
+          },
+          "neutralSite": false,
+          "competitors": [
+            {
+              "homeAway": "home",
+              "winner": true,
+              "team": {
+                "id": "8415",
+                "uid": "s:600~t:8415",
+                "displayName": "France U17",
+                "abbreviation": "FRA",
+                "links": [
+                  {
+                    "href": "https://www.espn.com/soccer/team/_/id/8415/france-u17",
+                    "text": "Clubhouse"
+                  },
+                  {
+                    "href": "https://www.espn.com/soccer/team/fixtures/_/id/8415/france-u17",
+                    "text": "Fixtures"
+                  }
+                ],
+                "logo": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+                "logos": [
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "lastUpdated": "2023-10-25T16:19Z"
+                  },
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/fra.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "lastUpdated": "2023-10-25T16:22Z"
+                  }
+                ]
+              },
+              "score": "2"
+            },
+            {
+              "homeAway": "away",
+              "winner": false,
+              "team": {
+                "id": "8420",
+                "uid": "s:600~t:8420",
+                "displayName": "Japan U17",
+                "abbreviation": "JPN",
+                "links": [
+                  {
+                    "href": "https://www.espn.com/soccer/team/_/id/8420/japan-u17",
+                    "text": "Clubhouse"
+                  },
+                  {
+                    "href": "https://www.espn.com/soccer/team/fixtures/_/id/8420/japan-u17",
+                    "text": "Fixtures"
+                  }
+                ],
+                "logo": "https://a.espncdn.com/i/teamlogos/countries/500/jpn.png",
+                "logos": [
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500/jpn.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "lastUpdated": "2023-10-25T16:21Z"
+                  },
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/jpn.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "lastUpdated": "2023-10-25T16:22Z"
+                  }
+                ]
+              },
+              "score": "1"
+            }
+          ],
+          "links": [
+            {
+              "language": "en-US",
+              "rel": [
+                "summary",
+                "desktop",
+                "event"
+              ],
+              "href": "https://www.espn.com/soccer/match/_/gameId/226878/japan-u17-france-u17",
+              "text": "Summary",
+              "shortText": "Summary",
+              "isExternal": false,
+              "isPremium": false
+            },
+            {
+              "language": "en-US",
+              "rel": [
+                "summary",
+                "mobile",
+                "event"
+              ],
+              "href": "https://m.espn.com/soccer/match?gameId=226878&action=summary",
+              "text": "Summary",
+              "shortText": "Summary",
+              "isExternal": false,
+              "isPremium": false
+            },
+            {
+              "language": "en-US",
+              "rel": [
+                "summary",
+                "sportscenter",
+                "app",
+                "event"
+              ],
+              "href": "sportscenter://x-callback-url/showGame?sportName=soccer&leagueAbbrev=fifa.world.u17&gameId=226878",
+              "text": "Summary",
+              "shortText": "Summary",
+              "isExternal": false,
+              "isPremium": false
+            },
+            {
+              "language": "en-US",
+              "rel": [
+                "livestandings",
+                "desktop",
+                "event"
+              ],
+              "href": "https://www.espn.com/soccer/table/_/gameId/226878",
+              "text": "Live Table",
+              "shortText": "Live Table",
+              "isExternal": false,
+              "isPremium": false
+            }
+          ],
+          "competitionName": "2007 U17 World Cup",
+          "roundName": "Group Stage"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "gp_topic": "gp-soccer-fifa.world.u17-401937036",
+    "gameSwitcherEnabled": true,
+    "picker_topic": "picker-soccer-fifa.world.u17",
+    "gameState": "pre"
+  },
+  "standings": {
+    "groups": []
+  }
+}

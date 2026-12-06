@@ -1,0 +1,8 @@
+.env
+credentials.json
+data/clean/
+data/*.duckdb
+logs/
+__pycache__/
+.ipynb_checkpoints/
+.venv/
