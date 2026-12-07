@@ -178,15 +178,23 @@ def insights(matches, events, roster, tms):
     out.append(("Goals scored by substitutes", f"{(~sc['is_starter'].fillna(True).astype(bool)).mean() * 100:.0f}%", f"{int((~sc['is_starter'].fillna(True).astype(bool)).sum())} of {len(sc)} non-own goals"))
     pk = events[events["type"].str.startswith("Penalty")]
     out.append(("Penalty conversion", f"{(pk['type'] == 'Penalty goal').mean() * 100:.0f}%", f"{int((pk['type'] == 'Penalty goal').sum())} scored from {len(pk)} penalties awarded in play"))
+    both_scored = ((fm["home_score"] > 0) & (fm["away_score"] > 0)).sum()
+    out.append(("Both teams scored", f"{both_scored / len(fm) * 100:.0f}%", f"{both_scored} of {len(fm)} finished matches"))
     d = tms.merge(fm[["match_id", "home_code", "home_score", "away_score"]], on="match_id")
     d["margin"] = np.where(d.team_code == d.home_code, d.home_score - d.away_score, d.away_score - d.home_score)
-    d["pass_pct"] = d.passes_completed / d.passes
-    cols = ["possession_pct", "shots", "pass_pct"]
-    o = d.merge(d[["match_id", "team_code", *cols]].rename(columns={"team_code": "opponent_code", **{c: f"o_{c}" for c in cols}}), on=["match_id", "opponent_code"])
+    o = d.merge(
+        d[["match_id", "team_code", "possession_pct"]].rename(
+            columns={"team_code": "opponent_code", "possession_pct": "o_possession_pct"}
+        ),
+        on=["match_id", "opponent_code"],
+    )
     dec = o[o["margin"] != 0]
     n_dec = len(dec) // 2
-    for col, label in (("possession_pct", "More possession"), ("shots", "More total shots"), ("pass_pct", "Better pass accuracy")):
-        lead = dec[dec[col] != dec[f"o_{col}"]]
-        note = f"of {n_dec} matches with a winner inside 90 min (50% = coin flip)" + ("; goals count as shots, so part of this is mechanical" if col == "shots" else "")
-        out.append((f"{label} won", f"{((lead[col] > lead[f'o_{col}']) == (lead['margin'] > 0)).mean() * 100:.0f}%", note))
+    lead = dec[dec["possession_pct"] != dec["o_possession_pct"]]
+    note = f"of {n_dec} matches with a winner inside 90 min (50% = coin flip)"
+    out.append((
+        "More possession won",
+        f"{((lead['possession_pct'] > lead['o_possession_pct']) == (lead['margin'] > 0)).mean() * 100:.0f}%",
+        note,
+    ))
     return out

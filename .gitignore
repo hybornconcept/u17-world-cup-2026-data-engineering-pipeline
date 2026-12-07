@@ -9,6 +9,7 @@ credentials.json
 *.pfx
 *.jks
 
+
 # Python bytecode and virtual environments
 __pycache__/
 *.py[cod]
@@ -16,7 +17,7 @@ __pycache__/
 .venv/
 venv/
 env/
-
+uv.lock
 # Test, type-checker, and linter caches
 .pytest_cache/
 .mypy_cache/

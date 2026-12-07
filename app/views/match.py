@@ -5,7 +5,18 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from .shared import GOLD, GREEN, GREY, RED, events, fm, page_header, pms, tms
+from .shared import (
+    GOLD,
+    GREEN,
+    GREY,
+    RED,
+    events,
+    fm,
+    page_header,
+    pms,
+    section_header,
+    tms,
+)
 
 MATCH_STATS = [
     ("Possession %", "possession_pct"),
@@ -37,20 +48,40 @@ def page_match():
         return f"{r.date} · {r.stage}{' ' + r.group_letter if pd.notna(r.group_letter) else ''} · {r.home_team} {int(r.home_score)}-{int(r.away_score)} {r.away_team}{pens}"
 
     labels = {r.match_id: label(r) for r in fm_sorted.itertuples()}
-    mid = st.selectbox("Match", list(labels), format_func=labels.get)
+    with st.container(border=True):
+        section_header("Select a match", "event")
+        mid = st.selectbox("Match", list(labels), format_func=labels.get)
     m = fm[fm["match_id"] == mid].iloc[0]
-    a, b, c = st.columns([2, 1, 2])
-    a.header(m["home_team"])
-    b.header(f"{int(m['home_score'])} - {int(m['away_score'])}")
-    c.header(m["away_team"])
     pens = (
         f" · {m['winner_code']} won {int(max(m['home_pens'], m['away_pens']))}-{int(min(m['home_pens'], m['away_pens']))} on penalties"
         if pd.notna(m["home_pens"])
         else ""
     )
-    st.caption(
-        f"{m['stage']} · {m['venue']}{f' · attendance {int(m.attendance):,}' if pd.notna(m['attendance']) else ''}{pens}"
-    )
+    with st.container(border=True):
+        a, b, c = st.columns([2, 1, 2], vertical_alignment="center")
+        a.metric(
+            "Home",
+            m["home_team"],
+            f"{int(m['home_score'])} goals",
+            delta_color="off",
+            border=True,
+        )
+        b.metric(
+            "Final score",
+            f"{int(m['home_score'])} – {int(m['away_score'])}",
+            delta_color="off",
+            border=True,
+        )
+        c.metric(
+            "Away",
+            m["away_team"],
+            f"{int(m['away_score'])} goals",
+            delta_color="off",
+            border=True,
+        )
+        st.caption(
+            f"{m['stage']} · {m['venue']}{f' · attendance {int(m.attendance):,}' if pd.notna(m['attendance']) else ''}{pens}"
+        )
 
     # Event timeline: keep only match events that are useful in the visual.
     ev = events[
@@ -99,6 +130,9 @@ def page_match():
             )
     fig.add_vline(x=45.5, line_dash="dot", line_color=GREY)
     fig.update_layout(
+        template="plotly_dark",
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
         height=300,
         yaxis={
             "tickvals": [1, -1],
@@ -113,7 +147,14 @@ def page_match():
         legend={"orientation": "h", "y": -0.3},
         margin={"t": 10},
     )
-    st.plotly_chart(fig, width="stretch")
+    with st.container(border=True):
+        section_header("Match timeline", "timeline")
+        st.caption("Home-team events appear above the line; away-team events below.")
+        st.plotly_chart(
+            fig,
+            width="stretch",
+            config={"displayModeBar": False},
+        )
 
     # Team comparison: calculate a 100% stacked share for each metric.
     t = tms[tms["match_id"] == mid].set_index("team_code")
@@ -141,6 +182,9 @@ def page_match():
                 )
             )
         fig.update_layout(
+            template="plotly_dark",
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
             barmode="stack",
             height=420,
             yaxis={"autorange": "reversed"},
@@ -148,10 +192,19 @@ def page_match():
             legend={"orientation": "h", "y": -0.05},
             margin={"t": 10},
         )
-        st.plotly_chart(fig, width="stretch")
+        with st.container(border=True):
+            section_header("Team statistics comparison", "bar_chart")
+            st.caption(
+                "Bar lengths show each team's share of the combined metric; labels show raw values."
+            )
+            st.plotly_chart(
+                fig,
+                width="stretch",
+                config={"displayModeBar": False},
+            )
 
     # Lineups: starters are sorted before substitutes within each team table.
-    st.subheader("Lineups and player stats")
+    section_header("Lineups and player stats", "groups")
     lp = pms[pms["match_id"] == mid].sort_values(
         ["is_starter", "minutes"], ascending=False
     )
@@ -160,31 +213,59 @@ def page_match():
         (m["home_code"], m["away_code"]),
         (m["home_team"], m["away_team"]),
     ):
-        col.markdown(f"**{name}**")
-        col.dataframe(
-            lp[lp["team_code"] == code][
-                [
-                    "player_name",
-                    "is_starter",
-                    "minutes",
-                    "goals",
-                    "assists",
-                    "shots",
-                    "yellow",
-                    "red",
-                ]
-            ].rename(
-                columns={
-                    "player_name": "Player",
-                    "is_starter": "Start",
-                    "minutes": "Min",
-                    "goals": "G",
-                    "assists": "A",
-                    "shots": "Sh",
-                    "yellow": "Y",
-                    "red": "R",
-                }
-            ),
-            hide_index=True,
-            width="stretch",
+        lineup = lp[lp["team_code"] == code][
+            [
+                "player_name",
+                "is_starter",
+                "minutes",
+                "goals",
+                "assists",
+                "shots",
+                "yellow",
+                "red",
+            ]
+        ].rename(
+            columns={
+                "player_name": "Player",
+                "is_starter": "Start",
+                "minutes": "Min",
+                "goals": "G",
+                "assists": "A",
+                "shots": "Sh",
+                "yellow": "Y",
+                "red": "R",
+            }
         )
+        lineup["Start"] = lineup["Start"].map(
+            lambda starter: ["Starter"] if starter else ["Sub"]
+        )
+        with col.container(border=True):
+            st.subheader(name, icon=":material/flag:", anchor=False)
+            st.dataframe(
+                lineup,
+                hide_index=True,
+                width="stretch",
+                column_config={
+                    "Player": st.column_config.TextColumn(
+                        "Player", pinned=True, width="medium"
+                    ),
+                    "Start": st.column_config.MultiselectColumn(
+                        "Role",
+                        options=["Starter", "Sub"],
+                        color=["green", "gray"],
+                        width="small",
+                    ),
+                    "Min": st.column_config.ProgressColumn(
+                        "Minutes",
+                        min_value=0,
+                        max_value=max(90, int(m["end_minute"])),
+                        format="%.0f",
+                        width="small",
+                    ),
+                    "G": st.column_config.NumberColumn("G", width="small"),
+                    "A": st.column_config.NumberColumn("A", width="small"),
+                    "Sh": st.column_config.NumberColumn("Sh", width="small"),
+                    "Y": st.column_config.NumberColumn("Y", width="small"),
+                    "R": st.column_config.NumberColumn("R", width="small"),
+                },
+            )

@@ -4,49 +4,61 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from .shared import AUTHOR, REPO, dq, page_header
+from .shared import AUTHOR, REPO, dq, page_header, section_header
 
 
 def _render_methodology():
     """Explain the data pipeline, metric definitions, limits, and quality checks."""
-    st.subheader("Methodology")
-
-    # This section documents the end-to-end data flow for human readers.
-    st.markdown("""
+    with st.container(border=True):
+        section_header("Methodology", "account_tree")
+        st.markdown("""
 **Pipeline** `ESPN scoreboard + 96 match summaries + Wikipedia squads` → `parse.py` (raw JSON to tidy tables) → `metrics.py` (FBref-style stats, Elo, goal timing) → `quality.py` (reconciliation checks) → Parquet + DuckDB (+ BigQuery) → this app.
 A GitHub Action refreshes it daily and fails the build if a critical check fails.""")
-    # Convert machine-readable pass/fail flags into readable status labels.
+
     q = dq.assign(
         Result=np.where(
             dq["passed"], "Pass", np.where(dq["severity"] == "warn", "Warning", "Fail")
         )
     )
-    st.subheader("Reconciliation checks")
-    # Critical failures stop the pipeline; warnings remain visible for review.
-    st.dataframe(
-        q[["Result", "check", "detail"]].rename(
-            columns={"check": "Check", "detail": "Detail"}
-        ),
-        hide_index=True,
-        width="stretch",
-    )
-    st.caption(
-        "Critical checks stop the pipeline. The warning above is a real upstream error: ESPN labelled one group match with the wrong group, and the pipeline corrected it from the teams' other matches."
-    )
-    st.subheader("Definitions")
-    st.markdown(
-        """
+    q["Result"] = q["Result"].map(lambda result: [result])
+    with st.container(border=True):
+        section_header("Reconciliation checks", "fact_check")
+        st.dataframe(
+            q[["Result", "check", "detail"]].rename(
+                columns={"check": "Check", "detail": "Detail"}
+            ),
+            hide_index=True,
+            width="stretch",
+            column_config={
+                "Result": st.column_config.MultiselectColumn(
+                    "Result",
+                    options=["Pass", "Warning", "Fail"],
+                    color=["green", "yellow", "red"],
+                    width="small",
+                ),
+                "Check": st.column_config.TextColumn("Check", width="medium"),
+                "Detail": st.column_config.TextColumn("Detail", width="large"),
+            },
+        )
+        st.caption(
+            "Critical checks stop the pipeline. The warning above is a real upstream error: ESPN labelled one group match with the wrong group, and the pipeline corrected it from the teams' other matches."
+        )
+    with st.container(border=True):
+        section_header("Definitions", "menu_book")
+        st.markdown(
+            """
 - **Per 90** = stat ÷ (minutes ÷ 90). Minutes are estimated: starters play to full time unless substituted or sent off; substitutes play from the minute they come on. First-half stoppage time is not recorded, so totals are slightly low.
 - **G-PK** = goals minus penalties scored. **SoT%** = shots on target ÷ shots. **G/Sh** = goals ÷ shots.
 - **SoTA** (keepers) = saves + goals conceded; ESPN's own shots-faced field is zero for keepers, so it is derived. **CS** = clean sheet while playing 60+ minutes.
 - **Pass%, tackle%** are recomputed from counts; ESPN rounds its own percentages to one decimal place.
 - **Elo** starts everyone at 1500, K=30, goal-difference multiplier, neutral venues, shootouts count as draws. With 3-6 matches per team it is a summary of results, not a forecast.
 - **Percentiles** compare a player with others in the same position group above the minutes filter, or a team with all 48 nations."""
-    )
-    st.subheader("Limits")
-    st.markdown(
-        "This is event-count data. There is no xG, no pass locations, no progressive carries or pressures, so nothing here measures chance quality or off-the-ball work. Sample sizes are 3-6 matches per team: treat per-90 rates for low-minute players with care. ESPN is an unofficial source and its field names can change."
-    )
+        )
+    with st.container(border=True):
+        section_header("Limits", "info")
+        st.markdown(
+            "This is event-count data. There is no xG, no pass locations, no progressive carries or pressures, so nothing here measures chance quality or off-the-ball work. Sample sizes are 3-6 matches per team: treat per-90 rates for low-minute players with care. ESPN is an unofficial source and its field names can change."
+        )
     st.markdown(f"Built by {AUTHOR} · [Source code]({REPO})")
 
 
@@ -101,18 +113,13 @@ INDICATORS = [
         "Overview",
     ),
     (
+        "Both teams scored",
+        "Share of finished matches in which both teams scored at least one goal.",
+        "Overview",
+    ),
+    (
         "More possession won",
         "Share of decisive matches in which the winning team had more possession.",
-        "Overview",
-    ),
-    (
-        "More total shots won",
-        "Share of decisive matches in which the winning team took more shots.",
-        "Overview",
-    ),
-    (
-        "Better pass accuracy won",
-        "Share of decisive matches in which the winning team had higher pass accuracy.",
         "Overview",
     ),
     (
@@ -451,23 +458,48 @@ PAGES = {
 
 def _render_glossary():
     """Show indicator definitions, optionally filtered to one dashboard page."""
-    st.subheader("Indicator glossary")
-    selected_page = st.selectbox(
-        "Show indicators used on", ("All pages", *PAGES)
-    )
-
     glossary = pd.DataFrame(INDICATORS, columns=("Indicator", "Explanation", "Pages"))
-    if selected_page != "All pages":
-        glossary = glossary[
-            glossary["Pages"].str.contains(PAGES[selected_page], regex=False)
-        ]
+    with st.container(border=True):
+        section_header("Indicator glossary", "dictionary")
+        selected_page = st.selectbox(
+            "Show indicators used on", ("All pages", *PAGES)
+        )
+        if selected_page != "All pages":
+            glossary = glossary[
+                glossary["Pages"].str.contains(PAGES[selected_page], regex=False)
+            ]
+        glossary["Pages"] = glossary["Pages"].str.split(", ")
+        page_options = sorted(
+            {page for pages in glossary["Pages"] for page in pages}
+        )
+        page_colors = {
+            "Overview": "blue",
+            "Teams": "green",
+            "Players": "violet",
+            "Match centre": "orange",
+            "Method and glossary": "gray",
+        }
 
-    st.dataframe(
-        glossary[["Indicator", "Explanation"]],
-        hide_index=True,
-        width="stretch",
-        height=700,
-    )
+        st.dataframe(
+            glossary[["Indicator", "Explanation", "Pages"]],
+            hide_index=True,
+            width="stretch",
+            height=700,
+            column_config={
+                "Indicator": st.column_config.TextColumn(
+                    "Indicator", width="medium"
+                ),
+                "Explanation": st.column_config.TextColumn(
+                    "Explanation", width="large"
+                ),
+                "Pages": st.column_config.MultiselectColumn(
+                    "Pages",
+                    options=page_options,
+                    color=[page_colors.get(page, "gray") for page in page_options],
+                    width="small",
+                )
+            },
+        )
 
 
 def page_method():

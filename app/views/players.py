@@ -15,76 +15,108 @@ from .shared import (
     players,
     pms,
     radar,
+    section_header,
     table,
 )
 
-PLAYER_TABS = {
-    "Standard": [
-        "player_name",
-        "nation",
-        "position_group",
-        "age",
-        "club",
-        "mp",
-        "starts",
-        "minutes",
-        "goals",
-        "assists",
-        "g_a",
-        "npg",
-        "pk",
-        "pk_att",
-        "yellow",
-        "red",
-        "goals_90",
-        "assists_90",
-        "g_a_90",
-        "npg_90",
-    ],
-    "Shooting": [
-        "player_name",
-        "nation",
-        "position_group",
-        "minutes",
-        "goals",
-        "shots",
-        "sot",
-        "sot_pct",
-        "shots_90",
-        "sot_90",
-        "goals_per_shot",
-        "goals_per_sot",
-        "pk",
-        "pk_att",
-    ],
-    "Goalkeeping": [
-        "player_name",
-        "nation",
-        "mp",
-        "starts",
-        "minutes",
-        "ga",
-        "ga_90",
-        "sota",
-        "saves",
-        "save_pct",
-        "cs",
-        "cs_pct",
-    ],
-    "Misc": [
-        "player_name",
-        "nation",
-        "position_group",
-        "minutes",
-        "yellow",
-        "red",
-        "fouls",
-        "fouled",
-        "offsides",
-        "own_goals",
-        "fouls_90",
-        "fouled_90",
-    ],
+PLAYER_TABLES = {
+    "Standard": {
+        "Player profile": [
+            "player_name",
+            "nation",
+            "position_group",
+            "age",
+            "club",
+            "mp",
+            "starts",
+        ],
+        "Tournament totals": [
+            "player_name",
+            "nation",
+            "minutes",
+            "goals",
+            "assists",
+            "g_a",
+            "npg",
+        ],
+        "Penalties & cards": [
+            "player_name",
+            "minutes",
+            "pk",
+            "pk_att",
+            "yellow",
+            "red",
+        ],
+        "Per 90": [
+            "player_name",
+            "nation",
+            "minutes",
+            "goals_90",
+            "assists_90",
+            "g_a_90",
+            "npg_90",
+        ],
+    },
+    "Shooting": {
+        "Shot volume": [
+            "player_name",
+            "nation",
+            "minutes",
+            "goals",
+            "shots",
+            "sot",
+            "sot_pct",
+        ],
+        "Efficiency & rates": [
+            "player_name",
+            "minutes",
+            "shots_90",
+            "sot_90",
+            "goals_per_shot",
+            "goals_per_sot",
+            "pk",
+        ],
+    },
+    "Goalkeeping": {
+        "Keeper record": [
+            "player_name",
+            "nation",
+            "mp",
+            "starts",
+            "minutes",
+            "ga",
+            "ga_90",
+        ],
+        "Saves & clean sheets": [
+            "player_name",
+            "minutes",
+            "sota",
+            "saves",
+            "save_pct",
+            "cs",
+            "cs_pct",
+        ],
+    },
+    "Misc": {
+        "Discipline": [
+            "player_name",
+            "nation",
+            "position_group",
+            "minutes",
+            "yellow",
+            "red",
+            "fouls",
+        ],
+        "Other": [
+            "player_name",
+            "minutes",
+            "fouled",
+            "offsides",
+            "own_goals",
+            "fouls_90",
+            "fouled_90",
+        ],
+    },
 }
 
 # Radar labels are presentation names; values are the matching data columns.
@@ -184,30 +216,80 @@ def butterfly_chart(primary, comparison, percentiles, metric_definitions):
     return fig
 
 
+def _player_profile_card(column, player, color):
+    """Render a compact, color-coded player card for the comparison header."""
+    with column.container(border=True):
+        st.badge(
+            player["player_name"],
+            icon=":material/person:",
+            color=color,
+        )
+        with st.container(horizontal=True, gap="small"):
+            st.badge(
+                player["nation"],
+                icon=":material/flag:",
+                color="gray",
+            )
+            st.badge(
+                player["position_group"],
+                icon=":material/sports_soccer:",
+                color="violet",
+            )
+            if pd.notna(player["age"]):
+                st.badge(f"{player['age']:.1f} yrs", color="gray")
+        club = player["club"] if pd.notna(player["club"]) else "Club unknown"
+        st.caption(
+            f"{club} · {int(player['mp'])} matches · "
+            f"{int(player['minutes'])} minutes"
+        )
+        goals, assists, minutes = st.columns(3)
+        goals.metric("Goals", int(player["goals"]), delta_color="off")
+        assists.metric("Assists", int(player["assists"]), delta_color="off")
+        minutes.metric("Minutes", int(player["minutes"]), delta_color="off")
+
+
 def _render_player_analysis(p, q, mins):
     """Render scouting comparisons, prospect chart, and player detail tables."""
-    st.subheader("Head-to-head scouting profile")
+    section_header("Head-to-head scouting profile", "compare_arrows")
     q = q.sort_values(["g_a", "minutes"], ascending=[False, True])
     lab = {
         row.player_id: (f"{row.player_name} ({row.nation}, {row.position_group})")
         for row in q.itertuples()
     }
 
-    c1, c2 = st.columns(2)
-    pid = c1.selectbox("Player", list(lab), format_func=lab.get)
-    me = q[q["player_id"] == pid].iloc[0]
-    compare_ids = q.loc[
-        (q["position_group"] == me["position_group"])
-        & (q["player_id"] != pid),
-        "player_id",
-    ].tolist()
-    other = c2.selectbox(
-        "Compare with",
-        [None, *compare_ids],
-        format_func=lambda player_id: (
-            "(none)" if player_id is None else lab[player_id]
-        ),
-    )
+    with st.container(border=True):
+        c1, c2 = st.columns(2)
+        pid = c1.selectbox("Player", list(lab), format_func=lab.get)
+        me = q[q["player_id"] == pid].iloc[0]
+        compare_ids = q.loc[
+            (q["position_group"] == me["position_group"])
+            & (q["player_id"] != pid),
+            "player_id",
+        ].tolist()
+        other = c2.selectbox(
+            "Compare with",
+            [None, *compare_ids],
+            format_func=lambda player_id: (
+                "(none)" if player_id is None else lab[player_id]
+            ),
+        )
+
+    compared = q[q["player_id"] == other].iloc[0] if other is not None else None
+    section_header("Scouting matchup", "groups")
+    if compared is None:
+        _player_profile_card(st.columns(1)[0], me, "green")
+    else:
+        primary, versus, secondary = st.columns(
+            [5, 1, 5],
+            vertical_alignment="center",
+        )
+        _player_profile_card(primary, me, "green")
+        versus.badge(
+            "VS",
+            icon=":material/swap_horiz:",
+            color="gray",
+        )
+        _player_profile_card(secondary, compared, "red")
 
     metrics_map = GK_RADAR if me["position_group"] == "GK" else OUT_RADAR
     peers = p[
@@ -231,51 +313,60 @@ def _render_player_analysis(p, q, mins):
     ]
 
     r, d = st.columns(2)
-    r.plotly_chart(radar(traces, list(metrics_map)), width="stretch")
-    r.caption(
-        f"Percentile vs {len(peers)} {me['position_group']} players "
-        "with enough minutes; 100 is best."
-    )
+    with r.container(border=True):
+        section_header("Position profile", "radar")
+        st.plotly_chart(
+            radar(traces, list(metrics_map)),
+            width="stretch",
+            config={"displayModeBar": False},
+        )
+        st.caption(
+            f"Percentile vs {len(peers)} {me['position_group']} players "
+            "with enough minutes; 100 is best."
+        )
+
     metric_definitions = (
         GK_BUTTERFLY_METRICS
         if me["position_group"] == "GK"
         else OUTFIELD_BUTTERFLY_METRICS
     )
-    if other is None:
-        d.info("Select a player in “Compare with” to see the butterfly comparison.")
-    else:
-        metric_columns = [column for _, column, _, _ in metric_definitions]
-        lower_is_better = [
-            column
-            for _, column, _, invert in metric_definitions
-            if invert
-        ]
-        profile_percentiles = M.percentiles(
-            peers,
-            metric_columns,
-            invert=lower_is_better,
-        ).set_index("player_id")
-        compared = q[q["player_id"] == other].iloc[0]
-        d.plotly_chart(
-            butterfly_chart(
-                (pid, me, lab[pid], GREEN, -1),
-                (other, compared, lab[other], RED, 1),
-                profile_percentiles,
-                metric_definitions,
-            ),
-            width="stretch",
-        )
-        caption = (
-            "Bars show position-group percentiles; labels show raw tournament "
-            "values. Starts and starter minutes describe role, not quality."
-        )
-        if me["position_group"] == "GK":
-            caption += " Lower goals conceded scores higher."
+    with d.container(border=True):
+        section_header("Head-to-head comparison", "compare")
+        if other is None:
+            st.info("Select a player in “Compare with” to see the butterfly comparison.")
         else:
-            caption += " Lower fouls committed scores higher."
-        d.caption(caption)
-        if pms.empty:
-            d.warning("Starter-minute splits are unavailable in the loaded data.")
+            metric_columns = [column for _, column, _, _ in metric_definitions]
+            lower_is_better = [
+                column
+                for _, column, _, invert in metric_definitions
+                if invert
+            ]
+            profile_percentiles = M.percentiles(
+                peers,
+                metric_columns,
+                invert=lower_is_better,
+            ).set_index("player_id")
+            st.plotly_chart(
+                butterfly_chart(
+                    (pid, me, lab[pid], GREEN, -1),
+                    (other, compared, lab[other], RED, 1),
+                    profile_percentiles,
+                    metric_definitions,
+                ),
+                width="stretch",
+                config={"displayModeBar": False},
+            )
+            caption = (
+                "Bars show position-group percentiles; labels show raw tournament "
+                "values. Starts and starter minutes describe role, not quality."
+            )
+            if me["position_group"] == "GK":
+                caption += " Lower goals conceded scores higher."
+            else:
+                caption += " Lower fouls committed scores higher."
+            st.caption(caption)
+            if pms.empty:
+                st.warning("Starter-minute splits are unavailable in the loaded data.")
 
     rep = pd.DataFrame(
         {
@@ -285,131 +376,180 @@ def _render_player_analysis(p, q, mins):
         }
     )
     sim = M.similar(peers, pid, list(metrics_map.values()), k=5)
-    age_text = "" if pd.isna(me["age"]) else f"{me.age:.1f} yrs · "
-    st.markdown(
-        f"**{me['player_name']}** · {me['nation']} · "
-        f"{me['position_group']} · {age_text}{me['club'] or 'club unknown'}"
-    )
-    st.caption(
-        f"{int(me['mp'])} matches · {int(me['minutes'])} min · "
-        f"{int(me['goals'])} goals · {int(me['assists'])} assists"
-    )
-    st.subheader("Scouting detail")
-    details, similar_players = st.columns(2)
-    details.dataframe(
-        rep,
-        hide_index=True,
-        width="stretch",
-        column_config={
-            "Value": st.column_config.NumberColumn(format="%.2f"),
-            "Percentile": st.column_config.ProgressColumn(
-                min_value=0, max_value=100, format="%.0f"
-            ),
-        },
-    )
-    similar_players.markdown(
-        "**Most similar players** (cosine similarity on the same metrics)"
-    )
-    similar_players.dataframe(
-        sim.assign(Similarity=sim["similarity"].round(2))[
-            ["player_name", "nation", "age", "minutes", "Similarity"]
-        ].rename(
-            columns={
-                "player_name": "Player",
-                "nation": "Nation",
-                "age": "Age",
-                "minutes": "Min",
-            }
-        ),
-        hide_index=True,
-        width="stretch",
-    )
 
-    st.subheader("Prospect map")
+    section_header("Scouting detail", "analytics")
+    details, similar_players = st.columns(2)
+    with details.container(border=True):
+        section_header("Metric percentiles", "leaderboard")
+        st.dataframe(
+            rep,
+            hide_index=True,
+            width="stretch",
+            column_config={
+                "Value": st.column_config.NumberColumn(format="%.2f"),
+                "Percentile": st.column_config.ProgressColumn(
+                    min_value=0,
+                    max_value=100,
+                    format="%.0f",
+                    width="small",
+                ),
+            },
+        )
+    similar = sim.assign(Similarity=(sim["similarity"] * 100).round(0))[
+        ["player_name", "nation", "age", "minutes", "Similarity"]
+    ].rename(
+        columns={
+            "player_name": "Player",
+            "nation": "Nation",
+            "age": "Age",
+            "minutes": "Min",
+        }
+    )
+    with similar_players.container(border=True):
+        section_header("Most similar players", "person_search")
+        st.caption("Ranked by cosine similarity across the selected scouting metrics.")
+        st.dataframe(
+            similar,
+            hide_index=True,
+            width="stretch",
+            column_config={
+                "Player": st.column_config.TextColumn("Player", width="medium"),
+                "Nation": st.column_config.TextColumn("Nation", width="small"),
+                "Age": st.column_config.NumberColumn(
+                    "Age", format="%.1f", width="small"
+                ),
+                "Min": st.column_config.NumberColumn(
+                    "Minutes", format="%d", width="small"
+                ),
+                "Similarity": st.column_config.ProgressColumn(
+                    "Similarity",
+                    min_value=0,
+                    max_value=100,
+                    format="%.0f%%",
+                    width="small",
+                )
+            },
+        )
+
+    section_header("Prospect map", "scatter_plot")
     yl = {
         "Goals + assists per 90": "g_a_90",
         "Shots per 90": "shots_90",
         "Shots on target per 90": "sot_90",
         "Fouls drawn per 90": "fouled_90",
     }
-    y = yl[st.selectbox("Y axis", list(yl))]
-    y_label = next(label for label, column in yl.items() if column == y)
-    fig = px.scatter(
-        q[q["age"].notna()],
-        x="age",
-        y=y,
-        size="minutes",
-        color="position_group",
-        hover_name="player_name",
-        hover_data=["nation", "club", "minutes"],
-        size_max=22,
-        labels={
-            "age": "Age at tournament start",
-            y: y_label,
-        },
-        color_discrete_map={
-            "FW": RED,
-            "MF": GREEN,
-            "DF": GOLD,
-            "GK": GREY,
-        },
-    )
-    fig.update_layout(height=480, legend_title=None)
-    st.plotly_chart(fig, width="stretch")
+    with st.container(border=True):
+        y = yl[
+            st.pills(
+                "Y axis",
+                list(yl),
+                default=list(yl)[0],
+                key="prospect_y_axis",
+                label_visibility="collapsed",
+                width="stretch",
+            )
+        ]
+        y_label = next(label for label, column in yl.items() if column == y)
+        fig = px.scatter(
+            q[q["age"].notna()],
+            x="age",
+            y=y,
+            size="minutes",
+            color="position_group",
+            hover_name="player_name",
+            hover_data=["nation", "club", "minutes"],
+            size_max=22,
+            labels={
+                "age": "Age at tournament start",
+                y: y_label,
+            },
+            color_discrete_map={
+                "FW": RED,
+                "MF": GREEN,
+                "DF": GOLD,
+                "GK": GREY,
+            },
+        )
+        fig.update_layout(height=480, legend_title=None)
+        st.plotly_chart(
+            fig,
+            width="stretch",
+            config={"displayModeBar": False},
+        )
+
 
 def _render_player_tables(p, q, maximum_minutes):
     """Render the player filters and stat tables at the bottom of the page."""
-    st.subheader("Player statistics and filters")
-    a, b, c, d = st.columns([2, 2, 2, 2])
-    a.multiselect(
-        "Position",
-        ["GK", "DF", "MF", "FW"],
-        placeholder="All positions",
-        key="players_position_filter",
-    )
-    b.multiselect(
-        "Nation",
-        sorted(p["nation"].unique()),
-        placeholder="All nations",
-        key="players_nation_filter",
-    )
-    c.slider(
-        "Minimum minutes",
-        0,
-        maximum_minutes,
-        step=30,
-        key="players_min_minutes",
-    )
-    d.slider(
-        "Age",
-        14.0,
-        18.0,
-        step=0.1,
-        key="players_age_filter",
-    )
-    st.caption(
-        f"{len(q)} players match. Ages are at the start of the tournament; "
-        "players without a Wikipedia match have no age or club. "
-        "Minutes are estimated from substitution and red-card times."
-    )
+    with st.container(border=True):
+        section_header("Player statistics and filters", "table_view")
+        a, b, c, d = st.columns([2, 2, 2, 2])
+        a.pills(
+            "Position",
+            ["GK", "DF", "MF", "FW"],
+            selection_mode="multi",
+            key="players_position_filter",
+            width="stretch",
+        )
+        b.multiselect(
+            "Nation",
+            sorted(p["nation"].unique()),
+            placeholder="All nations",
+            key="players_nation_filter",
+        )
+        c.slider(
+            "Minimum minutes",
+            0,
+            maximum_minutes,
+            step=30,
+            key="players_min_minutes",
+        )
+        d.slider(
+            "Age",
+            14.0,
+            18.0,
+            step=0.1,
+            key="players_age_filter",
+        )
+        st.caption(
+            f"{len(q)} players match. Ages are at the start of the tournament; "
+            "players without a Wikipedia match have no age or club. "
+            "Minutes are estimated from substitution and red-card times."
+        )
 
-    for tab, (name, cols) in zip(st.tabs(list(PLAYER_TABS)), PLAYER_TABS.items()):
-        with tab:
-            if name == "Goalkeeping":
-                rows = q[q["position_group"] == "GK"]
-                sort_column = "save_pct"
-            elif name == "Standard":
-                rows = q
-                sort_column = "g_a_90"
-            else:
-                rows = q
-                sort_column = "goals"
-
-            table(
-                rows.sort_values(sort_column, ascending=False, na_position="last"),
-                cols,
-                height=480,
-            )
+        for tab, (name, views) in zip(
+            st.tabs(list(PLAYER_TABLES)), PLAYER_TABLES.items()
+        ):
+            with tab:
+                options = list(views)
+                selected_view = st.pills(
+                    "Table view",
+                    options,
+                    default=options[0],
+                    key=f"player_table_view_{name}",
+                    label_visibility="collapsed",
+                    width="stretch",
+                )
+                if name == "Goalkeeping":
+                    rows = q[q["position_group"] == "GK"]
+                else:
+                    rows = q
+                sort_column = {
+                    "Player profile": "g_a_90",
+                    "Tournament totals": "g_a",
+                    "Penalties & cards": "pk",
+                    "Per 90": "g_a_90",
+                    "Shot volume": "goals",
+                    "Efficiency & rates": "goals_per_shot",
+                    "Keeper record": "save_pct",
+                    "Saves & clean sheets": "save_pct",
+                    "Discipline": "fouls",
+                    "Other": "fouled_90",
+                }[selected_view]
+                table(
+                    rows.sort_values(sort_column, ascending=False, na_position="last"),
+                    views[selected_view],
+                    height=480,
+                )
 
 
 def page_players():

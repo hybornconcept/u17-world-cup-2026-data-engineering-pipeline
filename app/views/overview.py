@@ -18,7 +18,20 @@ from .shared import (
     tms,
     M,
     page_header,
+    section_header,
 )
+
+KPI_HEIGHT = 112
+CHART_HEIGHT = 350
+STAGE_COLORS = {
+    "Group stage": "blue",
+    "Round of 32": "violet",
+    "Round of 16": "orange",
+    "Quarter-finals": "red",
+    "Semi-finals": "red",
+    "Third-place play-off": "gray",
+    "Final": "green",
+}
 
 
 def page_overview():
@@ -29,26 +42,41 @@ def page_overview():
     )
     goals = int(fm["home_score"].sum() + fm["away_score"].sum())
 
-    # Headline metrics: summarize tournament progress at a glance.
-    c = st.columns(5)
-    c[0].metric(
-        "Matches played",
-        len(fm),
-        f"{len(matches) - len(fm)} still to play",
-        delta_color="off",
-    )
-    c[1].metric("Goals", goals)
-    c[2].metric("Goals per match", f"{goals / len(fm):.2f}")
-    c[3].metric("Penalty shootouts", int(fm["home_pens"].notna().sum()))
-    c[4].metric(
-        "Nations still alive",
-        int(nations["status"].str.startswith(("Alive", "Champion")).sum()),
-        "of 48",
-        delta_color="off",
-    )
+    metrics = [
+        (
+            "Matches played",
+            len(fm),
+            f"{len(matches) - len(fm)} still to play",
+            ":material/sports_soccer:",
+        ),
+        ("Goals", goals, None, ":material/sports_score:"),
+        ("Goals per match", f"{goals / len(fm):.2f}", None, ":material/leaderboard:"),
+        (
+            "Penalty shootouts",
+            int(fm["home_pens"].notna().sum()),
+            None,
+            ":material/sports:",
+        ),
+        (
+            "Nations still alive",
+            int(nations["status"].str.startswith(("Alive", "Champion")).sum()),
+            "of 48",
+            ":material/flag:",
+        ),
+    ]
+    for col, (label, value, delta, icon) in zip(st.columns(5), metrics):
+        col.metric(
+            label,
+            value,
+            delta,
+            delta_color="off",
+            icon=icon,
+            border=True,
+            height=KPI_HEIGHT,
+        )
+
     left, right = st.columns(2)
 
-    # Golden Boot chart: reverse the rows so the leading players appear at the top.
     top = (
         players.sort_values(
             ["goals", "assists", "minutes"], ascending=[False, False, True]
@@ -72,69 +100,124 @@ def page_overview():
         ]
     )
     fig.update_layout(
-        title="Golden Boot race (ties split by assists, then fewest minutes)",
+        template="plotly_dark",
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
         barmode="group",
-        height=420,
-        margin={"t": 50, "l": 10, "r": 10},
-        legend={"orientation": "h", "y": -0.12},
+        height=CHART_HEIGHT,
+        margin={"t": 12, "l": 10, "r": 10, "b": 12},
+        legend={"orientation": "h", "y": 1.08, "x": 0},
     )
-    left.plotly_chart(fig, width="stretch")
+    with left.container(border=True):
+        section_header("Golden Boot race", "emoji_events")
+        st.caption("Ties are split by assists, then fewest minutes.")
+        st.plotly_chart(
+            fig,
+            width="stretch",
+            theme=None,
+            config={"displayModeBar": False},
+        )
 
-    # Goal timing chart: late goals are highlighted in red.
     fig = px.bar(
         timing,
         x="bin",
         y="goals",
-        title="When goals are scored",
         color=timing["bin"].isin(["76-90", "90+"]),
         color_discrete_map={True: RED, False: GREEN},
     )
     fig.update_layout(
+        template="plotly_dark",
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
         showlegend=False,
-        height=420,
-        margin={"t": 50, "l": 10, "r": 10},
+        height=CHART_HEIGHT,
+        margin={"t": 12, "l": 10, "r": 10, "b": 12},
         xaxis_title="Minute (45+ and 90+ are stoppage time)",
         yaxis_title="Goals",
     )
-    right.plotly_chart(fig, width="stretch")
+    with right.container(border=True):
+        section_header("When goals are scored", "schedule")
+        st.caption("Late goals (76th minute onward) are highlighted.")
+        st.plotly_chart(
+            fig,
+            width="stretch",
+            theme=None,
+            config={"displayModeBar": False},
+        )
 
-    # Short insight cards are generated from the cleaned match and event tables.
-    st.subheader("What the data says")
+    section_header("Tournament insights", "insights")
     ins = M.insights(matches, events, pms.assign(played=True), tms)
-    for row in (ins[:3], ins[3:]):
+    for start in range(0, len(ins), 3):
+        row = ins[start : start + 3]
         for col, (label, value, note) in zip(st.columns(3), row):
-            col.metric(label, value, note, delta_color="off")
+            with col.container(border=True):
+                st.metric(label, value, delta_color="off")
+                st.caption(note)
+
     left, right = st.columns(2)
 
-    # Elo chart: show the strongest ten nations, ordered from lowest to highest
-    # so that a horizontal bar chart reads naturally from bottom to top.
     e = nations.sort_values("elo", ascending=False).head(10).iloc[::-1]
     fig = px.bar(
         e,
         x="elo",
         y="team_name",
         orientation="h",
-        title="Tournament Elo, top 10",
         color_discrete_sequence=[GREEN],
         text=e["elo"].round(0),
     )
     fig.update_layout(
-        height=380,
-        margin={"t": 50, "l": 10, "r": 10},
+        template="plotly_dark",
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        height=CHART_HEIGHT,
+        margin={"t": 12, "l": 10, "r": 10, "b": 12},
         xaxis={"range": [1450, e["elo"].max() + 30]},
         yaxis_title=None,
         xaxis_title="Elo (all teams start at 1500)",
     )
-    left.plotly_chart(fig, width="stretch")
+    with left.container(border=True):
+        section_header("Tournament Elo", "query_stats")
+        st.caption("Top 10 nations, ordered from lowest to highest rating.")
+        st.plotly_chart(
+            fig,
+            width="stretch",
+            theme=None,
+            config={"displayModeBar": False},
+        )
+
     nxt = matches[~matches["is_final"]].assign(
         Fixture=lambda d: d["home_team"] + " v " + d["away_team"],
         Kickoff=lambda d: d["kickoff"].str.replace("T", " ").str[:16] + " UTC",
+        Stage=lambda d: d["stage"].map(lambda stage: [stage] if stage else []),
+        Venue=lambda d: d["venue"],
     )
-    right.subheader("Up next")
-    right.dataframe(
-        nxt[["Kickoff", "stage", "Fixture", "venue"]].rename(
-            columns={"stage": "Stage", "venue": "Venue"}
-        ),
-        hide_index=True,
-        width="stretch",
-    )
+    stage_options = sorted({stage[0] for stage in nxt["Stage"] if stage})
+    with right.container(border=True):
+        title, count = st.columns([4, 1], vertical_alignment="center")
+        title.subheader(
+            "Upcoming fixtures",
+            icon=":material/calendar_month:",
+            anchor=False,
+        )
+        count.badge(f"{len(nxt)} fixtures", color="gray")
+        st.caption("Kickoff times are shown in UTC.")
+        st.dataframe(
+            nxt[["Kickoff", "Stage", "Fixture", "Venue"]],
+            hide_index=True,
+            width="stretch",
+            column_config={
+                "Kickoff": st.column_config.TextColumn(
+                    "Kickoff", width="small"
+                ),
+                "Stage": st.column_config.MultiselectColumn(
+                    "Stage",
+                    options=stage_options,
+                    color=[STAGE_COLORS.get(stage, "gray") for stage in stage_options],
+                    width="small",
+                ),
+                "Fixture": st.column_config.TextColumn(
+                    "Fixture", pinned=True, width="medium"
+                ),
+                "Venue": st.column_config.TextColumn("Venue", width="small"),
+            },
+        )

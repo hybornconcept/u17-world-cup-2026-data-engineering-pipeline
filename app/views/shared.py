@@ -21,6 +21,14 @@ AUTHOR, REPO = (
 
 GREEN, RED, GREY, GOLD = "#1F7A4D", "#C8553D", "#8A948E", "#E0A82E"
 
+PAGE_ICONS = {
+    "Tournament Overview": "space_dashboard",
+    "Team Analysis": "groups",
+    "Player Scouting": "person_search",
+    "Match Analysis": "sports_soccer",
+    "Data and Methodology": "menu_book",
+}
+
 
 @st.cache_data(ttl=900)
 def load(name):
@@ -126,23 +134,81 @@ COL = {
     "saves_against_pm": ("Saves", "%.1f"),
 }
 
+PILL_COLUMNS = {"position_group", "status", "group_letter"}
+PERCENT_COLUMNS = {
+    "cs_pct",
+    "pass_pct",
+    "pass_pct_against",
+    "possession_pct",
+    "save_pct",
+    "sot_pct",
+    "tackle_pct",
+}
+PILL_PALETTE = ("blue", "violet", "orange", "green", "red", "gray")
+
+
+def _pill_color(column, value, index):
+    if column == "position_group":
+        return {
+            "GK": "blue",
+            "DF": "green",
+            "MF": "violet",
+            "FW": "orange",
+        }.get(value, "gray")
+    if column == "status":
+        if value.startswith("Alive") or value == "Champion":
+            return "green"
+        return "gray"
+    return PILL_PALETTE[index % len(PILL_PALETTE)]
+
 
 def table(df, cols, height=None, **extra):
-    """Render a dataframe with consistent human-readable column labels."""
-    cfg = {
-        column: (
-            st.column_config.NumberColumn(
-                COL[column][0],
-                format=COL[column][1],
+    """Render a consistently formatted table with chips and progress bars."""
+    display = df[cols].copy()
+    cfg = {}
+    for column in cols:
+        if column in PILL_COLUMNS:
+            options = sorted(display[column].dropna().astype(str).unique())
+            display[column] = display[column].map(
+                lambda value: [str(value)] if pd.notna(value) else []
             )
-            if COL[column][1]
-            else st.column_config.TextColumn(COL[column][0])
-        )
-        for column in cols
-        if column in COL
-    }
+            cfg[column] = st.column_config.MultiselectColumn(
+                COL[column][0],
+                options=options,
+                width="small",
+                color=[
+                    _pill_color(column, value, index)
+                    for index, value in enumerate(options)
+                ],
+            )
+        elif column in PERCENT_COLUMNS:
+            cfg[column] = st.column_config.ProgressColumn(
+                COL[column][0],
+                min_value=0,
+                max_value=100,
+                format="%.0f%%",
+                width="small",
+            )
+        elif column in COL:
+            cfg[column] = (
+                st.column_config.NumberColumn(
+                    COL[column][0],
+                    format=COL[column][1],
+                    width="small",
+                )
+                if COL[column][1]
+                else st.column_config.TextColumn(
+                    COL[column][0],
+                    width=(
+                        "medium"
+                        if column in {"player_name", "team_name", "club"}
+                        else "small"
+                    ),
+                )
+            )
+
     st.dataframe(
-        df[cols],
+        display,
         hide_index=True,
         width="stretch",
         column_config={**cfg, **extra},
@@ -154,7 +220,13 @@ def page_header(title):
     """Render a consistent title with the tournament mark on its left."""
     logo, heading = st.columns([1, 8], vertical_alignment="center")
     logo.image(str(ROOT / "images" / "u17.png"), width=110)
-    heading.title(title)
+    icon = PAGE_ICONS.get(title, "analytics")
+    heading.title(title, icon=f":material/{icon}:")
+
+
+def section_header(title, icon):
+    """Render a section heading with a consistent Material icon."""
+    st.subheader(title, icon=f":material/{icon}:", anchor=False)
 
 
 def radar(traces, labels):
@@ -176,7 +248,7 @@ def radar(traces, labels):
             "bgcolor": "#F5F7F6",
             "angularaxis": {
                 "gridcolor": "#C4CDC7",
-                "tickfont": {"color": "#26332B"},
+                "tickfont": {"color": "#E7EDF5"},
             },
             "radialaxis": {
                 "range": [0, 100],
@@ -190,9 +262,13 @@ def radar(traces, labels):
             "bordercolor": "#48594E",
             "font": {"color": "#1D2922"},
         },
-        font={"color": "#1D2922"},
+        font={"color": "#E7EDF5"},
         height=420,
         margin={"t": 30, "b": 30, "l": 60, "r": 60},
-        legend={"orientation": "h", "y": -0.1},
+        legend={
+            "orientation": "h",
+            "y": -0.1,
+            "font": {"color": "#E7EDF5"},
+        },
     )
     return fig

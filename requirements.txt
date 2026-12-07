@@ -4,4 +4,4 @@ pandas>=3.0
 numpy>=2.0
 pyarrow
 plotly>=6.0
-streamlit>=1.68
+streamlit>=1.68.0

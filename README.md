@@ -80,14 +80,13 @@ Snapshot of the 96 finished matches in the current dataset:
 | Finding | Result |
 | --- | ---: |
 | Goals per match | **3.53** (339 goals) |
+| Both teams scored | **46%** (44 of 96 matches) |
 | Goals scored from the 76th minute onward | **17%** |
 | Goals scored by substitutes | **18%** (59 of 331 non-own goals) |
 | In-play penalty conversion | **59%** (27 of 46) |
-| More shots and won, among matches with a winner in regulation (82 matches) | **80%** |
 | More possession and won, same match set | **61%** |
-| Better pass accuracy and won, same match set | **63%** |
 
-Shot-volume advantage is associated with winning more often than possession advantage in this sample. That is a descriptive comparison, not evidence that one metric causes a win; goals themselves also count as shots. Team sample sizes are small, and player per-90 rates based on limited minutes should be interpreted cautiously.
+Team sample sizes are small, and player per-90 rates based on limited minutes should be interpreted cautiously.
 
 ## Data quality and source handling
 
