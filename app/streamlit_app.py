@@ -1,34 +1,53 @@
+"""Streamlit entry point for the U-17 analytics dashboard."""
+
 # Run with: streamlit run app/streamlit_app.py
+import sys
 from pathlib import Path
-import pandas as pd
+
 import streamlit as st
 
-CLEAN = Path("data/clean")
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+st.set_page_config(
+    page_title="U-17 World Cup 2026 | Performance Analytics",
+    page_icon="⚽",
+    layout="wide",
+)
+st.markdown(
+    """
+    <style>
+    [data-testid=stMetricValue]{font-size:1.9rem}
+    .block-container{padding-top:2rem}
+    [data-testid="stHeading"]:not(:has(h1)){
+        border-bottom:1px solid rgba(128,128,128,.35);
+        padding-bottom:.3rem;
+        margin-bottom:.75rem;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
-st.set_page_config(page_title="U-17 World Cup Qatar 2026", layout="wide")
-st.title("U-17 World Cup Qatar 2026")
+from app.views import (
+    match,
+    method,
+    overview,
+    players,
+    shared,
+    teams,
+)  # noqa: E402
 
-@st.cache_data(ttl=900)
-def load_table(name: str) -> pd.DataFrame:
-    p = CLEAN / f"{name}.parquet"
-    return pd.read_parquet(p) if p.exists() else pd.DataFrame()
+if shared.matches.empty:
+    st.error("No data yet. Run `python -m src.pipeline` first.")
+    st.stop()
 
-tab1, tab2, tab3 = st.tabs(["Nations", "Players", "Matches"])
-with tab1:
-    nations = load_table("nations")
-    group = st.selectbox("Group", ["All"] + sorted(nations["group_letter"].dropna().unique().tolist()) if len(nations) else ["All"])
-    if group != "All":
-        nations = nations[nations["group_letter"] == group]
-    st.dataframe(nations.sort_values("pts_points", ascending=False) if "pts_points" in nations else nations, width="stretch")
-    st.caption(f"{len(nations)} nations")
-with tab2:
-    players = load_table("players")
-    nation = st.selectbox("Nation", ["All"] + sorted(players["nation"].dropna().unique().tolist()) if len(players) else ["All"])
-    if nation != "All":
-        players = players[players["nation"] == nation]
-    st.dataframe(players.sort_values("goals_total", ascending=False) if "goals_total" in players else players, width="stretch")
-    st.caption(f"{len(players)} players")
-with tab3:
-    matches = load_table("matches")
-    st.dataframe(matches, width="stretch")
-    st.caption(f"{len(matches)} matches")
+PAGES = {
+    "Tournament Overview": overview.page_overview,
+    "Team Analysis": teams.page_teams,
+    "Player Scouting": players.page_players,
+    "Match Analysis": match.page_match,
+    "Data and Methodology": method.page_method,
+}
+st.sidebar.title("U-17 World Cup 2026")
+PAGES[st.sidebar.radio("Navigate", list(PAGES), label_visibility="collapsed")]()
+st.sidebar.caption(f"Data through {shared.fm['date'].max()}")

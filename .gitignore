@@ -1,8 +1,47 @@
+# Local environment variables and credentials
 .env
+.env.*
 credentials.json
-data/clean/
-data/*.duckdb
-logs/
+.streamlit/secrets.toml
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# Python bytecode and virtual environments
 __pycache__/
-.ipynb_checkpoints/
+*.py[cod]
+*$py.class
 .venv/
+venv/
+env/
+
+# Test, type-checker, and linter caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+
+# Notebook and application logs
+.ipynb_checkpoints/
+logs/
+*.log
+
+# Local data and database artifacts
+data/raw/
+*.duckdb
+*.duckdb.*
+# Keep data/clean/*.parquet: the dashboard and refresh workflow use these files.
+
+# Build and operating-system artifacts
+build/
+dist/
+*.egg-info/
+pip-wheel-metadata/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,7 @@
+# Runtime dependencies for the dashboard (Streamlit Community Cloud reads this file).
+duckdb>=2.0.1
+pandas>=3.0
+numpy>=2.0
+pyarrow
+plotly>=6.0
+streamlit>=1.68

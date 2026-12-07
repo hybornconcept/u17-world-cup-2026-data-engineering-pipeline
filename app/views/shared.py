@@ -1,0 +1,198 @@
+"""Shared dashboard configuration, data loading, and reusable chart helpers."""
+
+import sys
+from pathlib import Path
+
+import pandas as pd
+import plotly.graph_objects as go
+import streamlit as st
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from src import metrics as M  # noqa: E402
+
+CLEAN = ROOT / "data" / "clean"
+
+AUTHOR, REPO = (
+    "HYBORN",
+    "https://github.com/hybornconcept/u17-world-cup-2026-data-engineering-pipeline",
+)
+
+GREEN, RED, GREY, GOLD = "#1F7A4D", "#C8553D", "#8A948E", "#E0A82E"
+
+
+@st.cache_data(ttl=900)
+def load(name):
+    """Load one cleaned Parquet table, or return an empty table when absent."""
+    p = CLEAN / f"{name}.parquet"
+    return pd.read_parquet(p) if p.exists() else pd.DataFrame()
+
+
+# Centralized datasets keep every page on the same cleaned, cached data.
+matches, nations, players, events = (
+    load("matches"),
+    load("nations"),
+    load("players"),
+    load("events"),
+)
+
+tms, pms, timing, elo_hist, dq = (
+    load("team_match_stats"),
+    load("player_match_stats"),
+    load("goal_timing"),
+    load("elo_history"),
+    load("data_quality"),
+)
+
+fm = matches[matches["is_final"]]
+
+COL = {
+    "team_name": ("Nation", None),
+    "player_name": ("Player", None),
+    "nation": ("Nation", None),
+    "position_group": ("Pos", None),
+    "club": ("Club", None),
+    "status": ("Status", None),
+    "group_letter": ("Grp", None),
+    "group_rank": ("Rk", "%d"),
+    "age": ("Age", "%.1f"),
+    "mp": ("MP", "%d"),
+    "starts": ("Starts", "%d"),
+    "minutes": ("Min", "%d"),
+    "w": ("W", "%d"),
+    "d": ("D", "%d"),
+    "l": ("L", "%d"),
+    "pen_wins": ("Pens W", "%d"),
+    "gf": ("GF", "%d"),
+    "ga": ("GA", "%d"),
+    "gd": ("GD", "%+d"),
+    "cs": ("CS", "%d"),
+    "group_pts": ("Grp Pts", "%d"),
+    "elo": ("Elo", "%.0f"),
+    "goals": ("Gls", "%d"),
+    "assists": ("Ast", "%d"),
+    "g_a": ("G+A", "%d"),
+    "npg": ("G-PK", "%d"),
+    "pk": ("PK", "%d"),
+    "pk_att": ("PKatt", "%d"),
+    "yellow": ("CrdY", "%d"),
+    "red": ("CrdR", "%d"),
+    "goals_90": ("Gls/90", "%.2f"),
+    "assists_90": ("Ast/90", "%.2f"),
+    "g_a_90": ("G+A/90", "%.2f"),
+    "npg_90": ("G-PK/90", "%.2f"),
+    "shots": ("Sh", "%d"),
+    "sot": ("SoT", "%d"),
+    "sot_pct": ("SoT%", "%.0f"),
+    "shots_90": ("Sh/90", "%.2f"),
+    "sot_90": ("SoT/90", "%.2f"),
+    "goals_per_shot": ("G/Sh", "%.2f"),
+    "goals_per_sot": ("G/SoT", "%.2f"),
+    "fouls": ("Fls", "%d"),
+    "fouled": ("Fld", "%d"),
+    "offsides": ("Off", "%d"),
+    "own_goals": ("OG", "%d"),
+    "fouls_90": ("Fls/90", "%.2f"),
+    "fouled_90": ("Fld/90", "%.2f"),
+    "sota": ("SoTA", "%d"),
+    "saves": ("Saves", "%d"),
+    "save_pct": ("Save%", "%.0f"),
+    "ga_90": ("GA/90", "%.2f"),
+    "cs_pct": ("CS%", "%.0f"),
+    "possession_pct": ("Poss%", "%.1f"),
+    "shots_pm": ("Sh", "%.1f"),
+    "shots_on_target_pm": ("SoT", "%.1f"),
+    "passes_pm": ("Passes", "%.0f"),
+    "pass_pct": ("Pass%", "%.0f"),
+    "corners_pm": ("Corners", "%.1f"),
+    "tackles_pm": ("Tkl", "%.1f"),
+    "tackle_pct": ("Tkl%", "%.0f"),
+    "clearances_pm": ("Clr", "%.1f"),
+    "blocks_pm": ("Blk", "%.1f"),
+    "fouls_pm": ("Fls", "%.1f"),
+    "yellow_pm": ("CrdY", "%.2f"),
+    "saves_pm": ("Saves", "%.1f"),
+    "shots_against_pm": ("Sh", "%.1f"),
+    "shots_on_target_against_pm": ("SoT", "%.1f"),
+    "passes_against_pm": ("Passes", "%.0f"),
+    "pass_pct_against": ("Pass%", "%.0f"),
+    "corners_against_pm": ("Corners", "%.1f"),
+    "tackles_against_pm": ("Tkl", "%.1f"),
+    "clearances_against_pm": ("Clr", "%.1f"),
+    "blocks_against_pm": ("Blk", "%.1f"),
+    "fouls_against_pm": ("Fls", "%.1f"),
+    "yellow_against_pm": ("CrdY", "%.2f"),
+    "saves_against_pm": ("Saves", "%.1f"),
+}
+
+
+def table(df, cols, height=None, **extra):
+    """Render a dataframe with consistent human-readable column labels."""
+    cfg = {
+        column: (
+            st.column_config.NumberColumn(
+                COL[column][0],
+                format=COL[column][1],
+            )
+            if COL[column][1]
+            else st.column_config.TextColumn(COL[column][0])
+        )
+        for column in cols
+        if column in COL
+    }
+    st.dataframe(
+        df[cols],
+        hide_index=True,
+        width="stretch",
+        column_config={**cfg, **extra},
+        height=height,
+    )
+
+
+def page_header(title):
+    """Render a consistent title with the tournament mark on its left."""
+    logo, heading = st.columns([1, 8], vertical_alignment="center")
+    logo.image(str(ROOT / "images" / "u17.png"), width=110)
+    heading.title(title)
+
+
+def radar(traces, labels):
+    """Create a percentile radar chart and close each trace around the polygon."""
+    fig = go.Figure()
+    for vals, name, color in traces:
+        fig.add_trace(
+            go.Scatterpolar(
+                r=[*vals, vals[0]],
+                theta=[*labels, labels[0]],
+                name=name,
+                fill="toself",
+                line_color=color,
+                opacity=0.6,
+            )
+        )
+    fig.update_layout(
+        polar={
+            "bgcolor": "#F5F7F6",
+            "angularaxis": {
+                "gridcolor": "#C4CDC7",
+                "tickfont": {"color": "#26332B"},
+            },
+            "radialaxis": {
+                "range": [0, 100],
+                "tickvals": [25, 50, 75, 100],
+                "gridcolor": "#C4CDC7",
+                "tickfont": {"color": "#26332B"},
+            },
+        },
+        hoverlabel={
+            "bgcolor": "#FFFFFF",
+            "bordercolor": "#48594E",
+            "font": {"color": "#1D2922"},
+        },
+        font={"color": "#1D2922"},
+        height=420,
+        margin={"t": 30, "b": 30, "l": 60, "r": 60},
+        legend={"orientation": "h", "y": -0.1},
+    )
+    return fig
