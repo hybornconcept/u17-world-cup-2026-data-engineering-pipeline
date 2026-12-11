@@ -20,6 +20,13 @@ jobs:
           key: raw-${{ github.run_id }}
           restore-keys: raw-
       - run: uv sync --group dev
+      - name: Verify BigQuery credentials
+        env:
+          BIGQUERY_PROJECT_ID: ${{ secrets.BIGQUERY_PROJECT_ID }}
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ secrets.GOOGLE_APPLICATION_CREDENTIALS }}
+        run: |
+          test -n "$BIGQUERY_PROJECT_ID" || (echo "Missing repository secret BIGQUERY_PROJECT_ID" && exit 1)
+          test -n "$GOOGLE_APPLICATION_CREDENTIALS" || (echo "Missing repository secret GOOGLE_APPLICATION_CREDENTIALS" && exit 1)
       - run: uv run python -m src.pipeline   # fails the build if a critical data-quality check fails
         env:
           BIGQUERY_PROJECT_ID: ${{ secrets.BIGQUERY_PROJECT_ID }}

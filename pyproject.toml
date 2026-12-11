@@ -15,11 +15,11 @@ dependencies = [
     "streamlit>=1.68",
     "plotly>=6.0",
     "google-cloud-bigquery>=3.47.0",
+    "db-dtypes",
 ]
 
 [dependency-groups]
 dev = ["pytest>=8"]
-bigquery = ["google-cloud-bigquery", "db-dtypes"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

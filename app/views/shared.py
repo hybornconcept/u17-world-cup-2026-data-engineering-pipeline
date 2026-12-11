@@ -6,6 +6,9 @@ from pathlib import Path
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
+from google.cloud import bigquery
+from google.oauth2 import service_account
+from streamlit.errors import StreamlitSecretNotFoundError
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -13,6 +16,17 @@ sys.path.insert(0, str(ROOT))
 from src import metrics as M  # noqa: E402
 
 CLEAN = ROOT / "data" / "clean"
+TABLES = {
+    "matches",
+    "nations",
+    "players",
+    "events",
+    "team_match_stats",
+    "player_match_stats",
+    "goal_timing",
+    "elo_history",
+    "data_quality",
+}
 
 AUTHOR, REPO = (
     "HYBORN",
@@ -30,30 +44,62 @@ PAGE_ICONS = {
 }
 
 
+def _bigquery_settings():
+    try:
+        configured = "bigquery" in st.secrets
+    except StreamlitSecretNotFoundError:
+        return None
+    if not configured:
+        return None
+    settings = st.secrets["bigquery"]
+    return (
+        settings["project_id"],
+        settings["dataset"],
+        dict(settings["credentials"]),
+    )
+
+
 @st.cache_data(ttl=900)
 def load(name):
-    """Load one cleaned Parquet table, or return an empty table when absent."""
+    """Load a cleaned table from BigQuery, falling back to committed Parquet."""
+    if name not in TABLES:
+        raise ValueError(f"Unknown dashboard table: {name}")
+
+    settings = _bigquery_settings()
+    if settings:
+        project_id, dataset, credentials_info = settings
+        credentials = service_account.Credentials.from_service_account_info(
+            credentials_info
+        )
+        client = bigquery.Client(project=project_id, credentials=credentials)
+        table = client.get_table(f"{project_id}.{dataset}.{name}")
+        return client.list_rows(table).to_dataframe()
+
     p = CLEAN / f"{name}.parquet"
     return pd.read_parquet(p) if p.exists() else pd.DataFrame()
 
 
-# Centralized datasets keep every page on the same cleaned, cached data.
-matches, nations, players, events = (
-    load("matches"),
-    load("nations"),
-    load("players"),
-    load("events"),
-)
+def refresh():
+    """Refresh the shared table references after each scheduled app rerun."""
+    global matches, nations, players, events, tms, pms, timing, elo_hist, dq, fm
+    matches, nations, players, events = (
+        load("matches"),
+        load("nations"),
+        load("players"),
+        load("events"),
+    )
+    tms, pms, timing, elo_hist, dq = (
+        load("team_match_stats"),
+        load("player_match_stats"),
+        load("goal_timing"),
+        load("elo_history"),
+        load("data_quality"),
+    )
+    fm = matches[matches["is_final"]] if not matches.empty else matches
 
-tms, pms, timing, elo_hist, dq = (
-    load("team_match_stats"),
-    load("player_match_stats"),
-    load("goal_timing"),
-    load("elo_history"),
-    load("data_quality"),
-)
 
-fm = matches[matches["is_final"]]
+BIGQUERY_ENABLED = _bigquery_settings() is not None
+refresh()
 
 COL = {
     "team_name": ("Nation", None),

@@ -37,10 +37,6 @@ from app.views import (
     teams,
 )  # noqa: E402
 
-if shared.matches.empty:
-    st.error("No data yet. Run `python -m src.pipeline` first.")
-    st.stop()
-
 PAGES = {
     "Tournament Overview": overview.page_overview,
     "Team Analysis": teams.page_teams,
@@ -48,6 +44,24 @@ PAGES = {
     "Match Analysis": match.page_match,
     "Data and Methodology": method.page_method,
 }
-st.sidebar.title("U-17 World Cup 2026")
-PAGES[st.sidebar.radio("Navigate", list(PAGES), label_visibility="collapsed")]()
-st.sidebar.caption(f"Data through {shared.fm['date'].max()}")
+
+
+@st.fragment(run_every="15m")
+def render_dashboard():
+    shared.refresh()
+    if shared.matches.empty:
+        st.error("No data yet. Run `python -m src.pipeline` first.")
+        st.stop()
+
+    st.sidebar.title("U-17 World Cup 2026")
+    PAGES[st.sidebar.radio("Navigate", list(PAGES), label_visibility="collapsed")]()
+    st.sidebar.caption(
+        "Data source: BigQuery"
+        if shared.BIGQUERY_ENABLED
+        else "Data source: committed Parquet (BigQuery not configured)"
+    )
+    st.sidebar.caption(f"Data through {shared.fm['date'].max()}")
+    st.sidebar.caption("Data auto-refreshes every 15 minutes.")
+
+
+render_dashboard()

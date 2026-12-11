@@ -42,8 +42,8 @@ This project is built to answer two questions reliably: **what happened in the t
 | **Cache** | Keeps raw source files locally so completed match summaries can be reused on later runs. | `data/raw/` |
 | **Transform** | Parses fixtures, events, lineups, player appearances, team statistics, Elo, and per-90 metrics. | [`src/parse.py`](src/parse.py), [`src/metrics.py`](src/metrics.py) |
 | **Validate** | Runs reconciliation and integrity checks; stops the pipeline when a critical check fails. | [`src/quality.py`](src/quality.py), [`src/transform.py`](src/transform.py) |
-| **Publish** | Writes clean Parquet files and DuckDB tables; BigQuery loading is available when configured. | `data/clean/`, [`src/load_bigquery.py`](src/load_bigquery.py) |
-| **Visualize** | Reads the clean data into interactive Streamlit pages. | [`app/streamlit_app.py`](app/streamlit_app.py), [`app/views/`](app/views/) |
+| **Publish** | Writes clean Parquet files and DuckDB tables, then replaces the BigQuery tables. | `data/clean/`, [`src/load_bigquery.py`](src/load_bigquery.py) |
+| **Visualize** | Reads BigQuery tables when configured (otherwise uses committed Parquet) and checks for updates every 15 minutes. | [`app/streamlit_app.py`](app/streamlit_app.py), [`app/views/`](app/views/) |
 
 ### Data model
 
@@ -187,9 +187,11 @@ uv run streamlit run app/streamlit_app.py
 
 The pipeline writes nine `.parquet` files to `data/clean/` and creates `data/u17.duckdb`. The raw source cache is stored under `data/raw/`.
 
-### Optional BigQuery load
+### BigQuery configuration
 
-Set `BIGQUERY_PROJECT_ID` and `GOOGLE_APPLICATION_CREDENTIALS` in a local `.env` file or in the GitHub Actions secrets used by your own workflow. Credentials can be provided as a file path or as a JSON service-account value. Do not commit credentials. When both settings are available, the pipeline loads the clean tables into the configured BigQuery dataset.
+The daily workflow requires the repository secrets `BIGQUERY_PROJECT_ID` and `GOOGLE_APPLICATION_CREDENTIALS`. The latter is the service-account JSON value (not a file path in GitHub Actions). The account needs permission to create/load tables in the configured BigQuery dataset. If either secret is missing, the workflow fails before claiming the BigQuery refresh succeeded.
+
+For local runs, set the same values in `.env`; credentials may be a path to a service-account JSON file or the JSON itself. Never commit credentials.
 
 ## Automation and deployment
 
@@ -200,8 +202,8 @@ The [GitHub Actions workflow](.github/workflows/daily.yml) runs at **06:00 UTC**
 1. Checks out the repository and restores the raw-data cache.
 2. Installs the project and development dependencies.
 3. Runs ingestion, transformations, and critical quality checks.
-4. Runs the pytest suite.
-5. Commits updated `data/clean/*.parquet` files when the outputs change.
+4. Requires BigQuery credentials, loads all clean tables into BigQuery, and runs the pytest suite.
+5. Commits updated `data/clean/*.parquet` files when the outputs change; this also updates a connected Streamlit Community Cloud deployment.
 
 ### Publish the dashboard
 
@@ -209,8 +211,32 @@ To host on [Streamlit Community Cloud](https://streamlit.io/cloud):
 
 1. Create a new app from this GitHub repository.
 2. Set the entry point to `app/streamlit_app.py`.
-3. Ensure the committed `data/clean/*.parquet` outputs are available to the deployment.
-4. Replace the dashboard placeholder link at the top of this README with the published app URL.
+3. In the app's **Settings → Secrets**, add the BigQuery settings and service-account fields as TOML. For example:
+
+   ```toml
+   [bigquery]
+   project_id = "your-gcp-project"
+   dataset = "u17_world_cup_2026"
+
+   [bigquery.credentials]
+   type = "service_account"
+   project_id = "your-gcp-project"
+   private_key_id = "..."
+   private_key = """-----BEGIN PRIVATE KEY-----
+   ...
+   -----END PRIVATE KEY-----
+   """
+   client_email = "..."
+   client_id = "..."
+   auth_uri = "https://accounts.google.com/o/oauth2/auth"
+   token_uri = "https://oauth2.googleapis.com/token"
+   auth_provider_x509_cert_url = "https://www.googleapis.com/oauth2/v1/certs"
+   client_x509_cert_url = "..."
+   ```
+
+   Copy the values from the service-account JSON used by GitHub Actions, keep them private, and grant the account read access to the dataset.
+4. Keep the app connected to the repository's `main` branch so updated Parquet snapshots also deploy. The running dashboard reads BigQuery and refreshes its data every 15 minutes; no browser refresh is needed. If BigQuery secrets are not configured in the app, it clearly falls back to committed Parquet instead.
+5. Replace the dashboard placeholder link at the top of this README with the published app URL.
 
 ## Project map
 
