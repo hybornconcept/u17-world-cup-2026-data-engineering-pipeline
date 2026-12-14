@@ -1,9 +1,14 @@
 """Tournament overview page."""
 
+from datetime import datetime, timezone
+
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+from src.config import TOURNAMENT_END
+
+from .helpers import alive_nation_count, tournament_has_ended
 from .shared import (
     GREEN,
     GREY,
@@ -37,6 +42,10 @@ STAGE_COLORS = {
 def page_overview():
     """Render headline tournament totals and the main analytical summaries."""
     page_header("Tournament Overview")
+    tournament_finished = tournament_has_ended(
+        TOURNAMENT_END, datetime.now(timezone.utc).date()
+    )
+    unconfirmed_matches = int((~matches["is_final"]).sum())
     st.caption(
         f"{len(fm)} of {len(matches)} listed matches played · data through {fm['date'].max()} · source: ESPN match feeds + Wikipedia squads · refreshed daily"
     )
@@ -46,7 +55,11 @@ def page_overview():
         (
             "Matches played",
             len(fm),
-            f"{len(matches) - len(fm)} still to play",
+            (
+                f"{unconfirmed_matches} results unconfirmed"
+                if tournament_finished
+                else f"{len(matches) - len(fm)} still to play"
+            ),
             ":material/sports_soccer:",
         ),
         ("Goals", goals, None, ":material/sports_score:"),
@@ -59,7 +72,7 @@ def page_overview():
         ),
         (
             "Nations still alive",
-            int(nations["status"].str.startswith(("Alive", "Champion")).sum()),
+            alive_nation_count(nations["status"], tournament_finished),
             "of 48",
             ":material/flag:",
         ),
@@ -73,6 +86,13 @@ def page_overview():
             icon=icon,
             border=True,
             height=KPI_HEIGHT,
+        )
+
+    if tournament_finished and unconfirmed_matches:
+        st.warning(
+            f"The tournament ended on {TOURNAMENT_END}, but the data source still "
+            f"marks {unconfirmed_matches} matches as unconfirmed. Their results "
+            "are not reflected in the dashboard yet."
         )
 
     left, right = st.columns(2)
@@ -191,6 +211,8 @@ def page_overview():
         Stage=lambda d: d["stage"].map(lambda stage: [stage] if stage else []),
         Venue=lambda d: d["venue"],
     )
+    if tournament_finished:
+        nxt = nxt.iloc[0:0]
     stage_options = sorted({stage[0] for stage in nxt["Stage"] if stage})
     with right.container(border=True):
         title, count = st.columns([4, 1], vertical_alignment="center")

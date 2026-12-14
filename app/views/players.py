@@ -5,6 +5,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+from .helpers import comparison_candidates
 from .shared import (
     GOLD,
     GREEN,
@@ -254,27 +255,26 @@ def _render_player_analysis(p, q, mins):
     q = q.sort_values(["g_a", "minutes"], ascending=[False, True])
     lab = {
         row.player_id: (f"{row.player_name} ({row.nation}, {row.position_group})")
-        for row in q.itertuples()
+        for row in p.itertuples()
     }
 
     with st.container(border=True):
         c1, c2 = st.columns(2)
-        pid = c1.selectbox("Player", list(lab), format_func=lab.get)
+        pid = c1.selectbox("Player", q["player_id"].tolist(), format_func=lab.get)
         me = q[q["player_id"] == pid].iloc[0]
-        compare_ids = q.loc[
-            (q["position_group"] == me["position_group"])
-            & (q["player_id"] != pid),
-            "player_id",
-        ].tolist()
-        other = c2.selectbox(
-            "Compare with",
-            [None, *compare_ids],
-            format_func=lambda player_id: (
-                "(none)" if player_id is None else lab[player_id]
-            ),
-        )
+        compare_ids = comparison_candidates(p, pid, me["position_group"])
+        if compare_ids:
+            other = c2.selectbox(
+                "Compare with",
+                compare_ids,
+                format_func=lab.get,
+                index=0,
+            )
+        else:
+            other = None
+            c2.info("No other played player in this position is available.")
 
-    compared = q[q["player_id"] == other].iloc[0] if other is not None else None
+    compared = p[p["player_id"] == other].iloc[0] if other is not None else None
     section_header("Scouting matchup", "groups")
     if compared is None:
         _player_profile_card(st.columns(1)[0], me, "green")

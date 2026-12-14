@@ -3,6 +3,7 @@
 import plotly.express as px
 import streamlit as st
 
+from .helpers import team_comparison_candidates
 from .shared import (
     GREEN,
     GREY,
@@ -116,12 +117,20 @@ def page_teams():
     with st.container(border=True):
         c1, c2 = st.columns(2)
         names = sorted(nations["team_name"])
+        default_team = nations.sort_values(
+            "elo", ascending=False, na_position="last"
+        ).iloc[0]["team_name"]
         t1 = c1.selectbox(
             "Team",
             names,
-            index=names.index(nations.sort_values("elo").iloc[-1]["team_name"]),
+            index=names.index(default_team),
         )
-        t2 = c2.selectbox("Compare with", ["(none)"] + names)
+        compare_names = team_comparison_candidates(nations, t1)
+        if compare_names:
+            t2 = c2.selectbox("Compare with", compare_names, index=0)
+        else:
+            t2 = None
+            c2.info("No other teams are available to compare.")
 
     pc = M.percentiles(
         nations, list(TEAM_RADAR.values()), invert=("ga_pm", "shots_against_pm")
@@ -136,7 +145,7 @@ def page_teams():
             col,
         )
         for t, col in ((t1, GREEN), (t2, RED))
-        if t != "(none)"
+        if t is not None
     ]
     r, e = st.columns(2)
     with r.container(border=True):
@@ -152,7 +161,12 @@ def page_teams():
 
     h = elo_hist[
         elo_hist["team_code"].isin(
-            nations.loc[nations["team_name"].isin([t1, t2]), "nation_code"]
+            nations.loc[
+                nations["team_name"].isin(
+                    [team for team in (t1, t2) if team is not None]
+                ),
+                "nation_code",
+            ]
         )
     ].merge(
         nations[["nation_code", "team_name"]],
