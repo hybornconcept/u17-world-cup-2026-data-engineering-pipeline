@@ -6,18 +6,24 @@ from .config import BASE_DIR, BIGQUERY_PROJECT_ID, BIGQUERY_DATASET, GOOGLE_APPL
 
 TABLES = ["nations", "players", "matches", "events", "team_match_stats", "player_match_stats", "goal_timing", "elo_history", "data_quality"]
 
+
+def _credentials_from_value(value):
+    if value.lstrip().startswith("{"):
+        return service_account.Credentials.from_service_account_info(json.loads(value))
+
+    creds_path = Path(value)
+    if creds_path.exists():
+        return service_account.Credentials.from_service_account_file(str(creds_path))
+    return service_account.Credentials.from_service_account_info(json.loads(value))
+
+
 def load_all():
     if not BIGQUERY_PROJECT_ID:
         raise ValueError("BIGQUERY_PROJECT_ID is empty. Set it in .env or as a CI secret.")
     if not GOOGLE_APPLICATION_CREDENTIALS:
         print("BigQuery skipped, no credentials")
         return
-    creds_path = Path(GOOGLE_APPLICATION_CREDENTIALS)
-    if creds_path.exists():
-        creds = service_account.Credentials.from_service_account_file(str(creds_path))
-    else:
-        info = json.loads(GOOGLE_APPLICATION_CREDENTIALS)
-        creds = service_account.Credentials.from_service_account_info(info)
+    creds = _credentials_from_value(GOOGLE_APPLICATION_CREDENTIALS)
     client = bigquery.Client(project=BIGQUERY_PROJECT_ID, credentials=creds)
     dataset_ref = bigquery.Dataset(f"{BIGQUERY_PROJECT_ID}.{BIGQUERY_DATASET}")
     client.create_dataset(dataset_ref, exists_ok=True)
