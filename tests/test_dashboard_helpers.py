@@ -35,6 +35,25 @@ def test_comparison_candidates_include_unfiltered_same_position_players():
     ]
 
 
+def test_comparison_candidates_can_be_limited_to_selected_continents():
+    players = pd.DataFrame(
+        {
+            "player_id": ["selected", "same-continent", "other-continent"],
+            "position_group": ["FW", "FW", "FW"],
+            "continent": ["Africa", "Africa", "Europe"],
+            "g_a": [9, 7, 5],
+            "minutes": [400, 300, 200],
+        }
+    )
+
+    assert comparison_candidates(
+        players,
+        "selected",
+        "FW",
+        continents=["Africa"],
+    ) == ["same-continent"]
+
+
 def test_team_comparison_candidates_exclude_selected_team_and_rank_by_elo():
     nations = pd.DataFrame(
         {

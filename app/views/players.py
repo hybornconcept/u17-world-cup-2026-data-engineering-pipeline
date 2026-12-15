@@ -5,7 +5,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from .helpers import comparison_candidates
+from .helpers import NATION_CONTINENTS, comparison_candidates
 from .shared import (
     GOLD,
     GREEN,
@@ -252,6 +252,19 @@ def _player_profile_card(column, player, color):
 def _render_player_analysis(p, q, mins):
     """Render scouting comparisons, prospect chart, and player detail tables."""
     section_header("Head-to-head scouting profile", "compare_arrows")
+    selected_continents = st.multiselect(
+        "Continent",
+        sorted(p["continent"].dropna().unique()),
+        placeholder="All continents",
+        key="players_continent_filter",
+        width="stretch",
+    )
+    if selected_continents:
+        q = q[q["continent"].isin(selected_continents)]
+    if q.empty:
+        st.info("No players match the current filters.")
+        return q
+
     q = q.sort_values(["g_a", "minutes"], ascending=[False, True])
     lab = {
         row.player_id: (f"{row.player_name} ({row.nation}, {row.position_group})")
@@ -262,7 +275,12 @@ def _render_player_analysis(p, q, mins):
         c1, c2 = st.columns(2)
         pid = c1.selectbox("Player", q["player_id"].tolist(), format_func=lab.get)
         me = q[q["player_id"] == pid].iloc[0]
-        compare_ids = comparison_candidates(p, pid, me["position_group"])
+        compare_ids = comparison_candidates(
+            p,
+            pid,
+            me["position_group"],
+            continents=selected_continents,
+        )
         if compare_ids:
             other = c2.selectbox(
                 "Compare with",
@@ -477,6 +495,8 @@ def _render_player_analysis(p, q, mins):
             config={"displayModeBar": False},
         )
 
+    return q
+
 
 def _render_player_tables(p, q, maximum_minutes):
     """Render the player filters and stat tables at the bottom of the page."""
@@ -558,6 +578,7 @@ def page_players():
 
     # Filter only players who appeared in at least one match.
     p = players[players["mp"] > 0].copy()
+    p["continent"] = p["nation"].map(NATION_CONTINENTS)
     p["start_pct"] = p["starts"].div(p["mp"].where(p["mp"] > 0)) * 100
     if pms.empty:
         p["starter_minutes_pct"] = float("nan")
@@ -604,7 +625,7 @@ def page_players():
     if q.empty:
         st.info("No players match the current filters.")
     else:
-        _render_player_analysis(p, q, mins)
+        q = _render_player_analysis(p, q, mins)
 
     _render_player_tables(p, q, maximum_minutes)
 
